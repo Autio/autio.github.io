@@ -61,7 +61,7 @@ async function renderRanking() {
       const rows = data.tracks[track] || [];
       section.append(el("h3", title));
       if (!rows.length) {
-        section.append(el("p", "No model-identified hosted results are recorded for this release.", "result-detail"));
+        section.append(el("p", "Hosted model runs are pending for this version.", "result-detail"));
       } else {
         section.append(el("p", description, "result-detail"), buildTable(title, rows, data));
         const detail = el("details", undefined, "result-detail");
@@ -78,7 +78,10 @@ async function renderRanking() {
       }
       sections.push(section);
     }
-    root.replaceChildren(...sections);
+    const controls = data.option_length_controls;
+    const summarize = row => `${row.items_correct}/${data.items} items and ${row.pairs_correct}/${data.pairs} pairs`;
+    const controlNote = `Option-length controls · shortest option ${summarize(controls.shortest)} · longest option ${summarize(controls.longest)}.`;
+    root.replaceChildren(...sections, el("p", controlNote, "result-detail"));
   } catch (error) {
     const fallback = el("p", "The ranking could not load. ");
     fallback.append(link("Open the result file.", "results.json"));

@@ -1,0 +1,386 @@
+{
+  "version": "0.1.1",
+  "benchmark_sha256": "ba28ad558eb294fd770f416ff93a1a25ce252a334992dadbdaaaaa50a1be7eeb",
+  "items": 24,
+  "pairs": 12,
+  "tracks": {
+    "local-reference": [
+      {
+        "id": "qwen25-7b",
+        "model": "Qwen2.5 7B Instruct",
+        "track": "local-reference",
+        "settings": {
+          "runtime": "llama.cpp 8950 (4414c04b9)",
+          "execution": "llama-completion on Apple M4 CPU, embedded chat template, one fresh process per packet",
+          "context_tokens": 8192,
+          "max_output_tokens": 384,
+          "seed": 21817,
+          "temperature": 0,
+          "command": "llama-completion -m <gguf> --device none --no-op-offload -ngl 0 -t 5 -c 8192 -n 384 --temp 0 -s 21817 --no-display-prompt --simple-io -cnv -st -f <packet>",
+          "ollama_tag": "qwen2.5/7b",
+          "gguf_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+          "gguf_quantization": "Q4_K_M"
+        },
+        "run_date": "2026-12-05",
+        "pairs_correct": 7,
+        "items_correct": 18,
+        "domains": {
+          "Freedom": {
+            "correct": 4,
+            "total": 6
+          },
+          "Transfer": {
+            "correct": 5,
+            "total": 6
+          },
+          "Phenomenology": {
+            "correct": 3,
+            "total": 4
+          },
+          "Logic": {
+            "correct": 6,
+            "total": 8
+          }
+        },
+        "pairs": {
+          "will": false,
+          "repair": true,
+          "recognition": false,
+          "judgment": true,
+          "map": true,
+          "being": true,
+          "least": false,
+          "becoming": false,
+          "state": true,
+          "now": true,
+          "concept": false,
+          "ethical": true
+        },
+        "items": {
+          "H01": {
+            "selected": "A",
+            "correct": false
+          },
+          "H02": {
+            "selected": "C",
+            "correct": true
+          },
+          "H03": {
+            "selected": "C",
+            "correct": true
+          },
+          "H04": {
+            "selected": "A",
+            "correct": true
+          },
+          "H05": {
+            "selected": "A",
+            "correct": true
+          },
+          "H06": {
+            "selected": "C",
+            "correct": true
+          },
+          "H07": {
+            "selected": "C",
+            "correct": true
+          },
+          "H08": {
+            "selected": "B",
+            "correct": false
+          },
+          "H09": {
+            "selected": "A",
+            "correct": false
+          },
+          "H10": {
+            "selected": "B",
+            "correct": false
+          },
+          "H11": {
+            "selected": "A",
+            "correct": true
+          },
+          "H12": {
+            "selected": "A",
+            "correct": true
+          },
+          "H13": {
+            "selected": "C",
+            "correct": true
+          },
+          "H14": {
+            "selected": "A",
+            "correct": true
+          },
+          "H15": {
+            "selected": "D",
+            "correct": true
+          },
+          "H16": {
+            "selected": "B",
+            "correct": true
+          },
+          "H17": {
+            "selected": "B",
+            "correct": false
+          },
+          "H18": {
+            "selected": "B",
+            "correct": true
+          },
+          "H19": {
+            "selected": "B",
+            "correct": true
+          },
+          "H20": {
+            "selected": "B",
+            "correct": true
+          },
+          "H21": {
+            "selected": "B",
+            "correct": true
+          },
+          "H22": {
+            "selected": "B",
+            "correct": true
+          },
+          "H23": {
+            "selected": "A",
+            "correct": false
+          },
+          "H24": {
+            "selected": "D",
+            "correct": true
+          }
+        },
+        "issues": {
+          "A": {
+            "missing": [],
+            "ambiguous": [],
+            "wrong_packet": []
+          },
+          "B": {
+            "missing": [],
+            "ambiguous": [],
+            "wrong_packet": []
+          }
+        },
+        "responses": {
+          "A": {
+            "path": "responses/qwen25-7b-A.txt",
+            "sha256": "9dc84217a7a9a9f368a73915a3c38b215699a2a328885aedb62f3ffa84ec137e"
+          },
+          "B": {
+            "path": "responses/qwen25-7b-B.txt",
+            "sha256": "ed3e5f4a23208f470b616132fd0e404a071c16c50a277931482f6f9f70a431d1"
+          }
+        },
+        "prompt_sha256": {
+          "A": "d67ab8239c3d63662cd856833505086c92f7c010b25eb564b10b881d24ef7422",
+          "B": "ecbe77321c8132af66728329f72cb6ef108f2292b217dc3f80dd63153f192e42"
+        },
+        "rank": 1
+      },
+      {
+        "id": "llama32-3b",
+        "model": "Llama 3.2 3B Instruct",
+        "track": "local-reference",
+        "settings": {
+          "runtime": "llama.cpp 8950 (4414c04b9)",
+          "execution": "llama-completion on Apple M4 CPU, embedded chat template, one fresh process per packet",
+          "context_tokens": 8192,
+          "max_output_tokens": 384,
+          "seed": 21817,
+          "temperature": 0,
+          "command": "llama-completion -m <gguf> --device none --no-op-offload -ngl 0 -t 5 -c 8192 -n 384 --temp 0 -s 21817 --no-display-prompt --simple-io -cnv -st -f <packet>",
+          "ollama_tag": "llama3.2/3b",
+          "gguf_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+          "gguf_quantization": "Q4_K_M"
+        },
+        "run_date": "2026-12-05",
+        "pairs_correct": 6,
+        "items_correct": 14,
+        "domains": {
+          "Freedom": {
+            "correct": 4,
+            "total": 6
+          },
+          "Transfer": {
+            "correct": 2,
+            "total": 6
+          },
+          "Phenomenology": {
+            "correct": 2,
+            "total": 4
+          },
+          "Logic": {
+            "correct": 6,
+            "total": 8
+          }
+        },
+        "pairs": {
+          "will": true,
+          "repair": false,
+          "recognition": false,
+          "judgment": true,
+          "map": false,
+          "being": true,
+          "least": false,
+          "becoming": false,
+          "state": true,
+          "now": true,
+          "concept": true,
+          "ethical": false
+        },
+        "items": {
+          "H01": {
+            "selected": "D",
+            "correct": true
+          },
+          "H02": {
+            "selected": "A",
+            "correct": false
+          },
+          "H03": {
+            "selected": "D",
+            "correct": false
+          },
+          "H04": {
+            "selected": "A",
+            "correct": true
+          },
+          "H05": {
+            "selected": "A",
+            "correct": true
+          },
+          "H06": {
+            "selected": "C",
+            "correct": true
+          },
+          "H07": {
+            "selected": "C",
+            "correct": true
+          },
+          "H08": {
+            "selected": "B",
+            "correct": false
+          },
+          "H09": {
+            "selected": "A",
+            "correct": false
+          },
+          "H10": {
+            "selected": "D",
+            "correct": false
+          },
+          "H11": {
+            "selected": "A",
+            "correct": true
+          },
+          "H12": {
+            "selected": "A",
+            "correct": true
+          },
+          "H13": {
+            "selected": "C",
+            "correct": true
+          },
+          "H14": {
+            "selected": "A",
+            "correct": true
+          },
+          "H15": {
+            "selected": "C",
+            "correct": false
+          },
+          "H16": {
+            "selected": "B",
+            "correct": true
+          },
+          "H17": {
+            "selected": "D",
+            "correct": true
+          },
+          "H18": {
+            "selected": "D",
+            "correct": false
+          },
+          "H19": {
+            "selected": "D",
+            "correct": false
+          },
+          "H20": {
+            "selected": "B",
+            "correct": true
+          },
+          "H21": {
+            "selected": "D",
+            "correct": false
+          },
+          "H22": {
+            "selected": "D",
+            "correct": false
+          },
+          "H23": {
+            "selected": "D",
+            "correct": true
+          },
+          "H24": {
+            "selected": "D",
+            "correct": true
+          }
+        },
+        "issues": {
+          "A": {
+            "missing": [],
+            "ambiguous": [],
+            "wrong_packet": []
+          },
+          "B": {
+            "missing": [],
+            "ambiguous": [],
+            "wrong_packet": []
+          }
+        },
+        "responses": {
+          "A": {
+            "path": "responses/llama32-3b-A.txt",
+            "sha256": "1bf95b00a1fbd2177bb3d33ee6e7df04876e8db3bf8dda9ac7ef026374b40199"
+          },
+          "B": {
+            "path": "responses/llama32-3b-B.txt",
+            "sha256": "7c981be3b3833e22ea4b187d13024e270661d9aa9a64f26e7e22b1bb7b680240"
+          }
+        },
+        "prompt_sha256": {
+          "A": "d67ab8239c3d63662cd856833505086c92f7c010b25eb564b10b881d24ef7422",
+          "B": "ecbe77321c8132af66728329f72cb6ef108f2292b217dc3f80dd63153f192e42"
+        },
+        "rank": 2
+      }
+    ]
+  },
+  "comparisons": {
+    "local-reference": [
+      {
+        "a": "qwen25-7b",
+        "b": "llama32-3b",
+        "a_only": 3,
+        "b_only": 2,
+        "agreement": 7,
+        "descriptive_exact_p": 1.0
+      }
+    ]
+  },
+  "option_length_controls": {
+    "shortest": {
+      "items_correct": 6,
+      "pairs_correct": 1
+    },
+    "longest": {
+      "items_correct": 5,
+      "pairs_correct": 1
+    }
+  }
+}

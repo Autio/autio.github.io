@@ -1,6 +1,6 @@
 # Open-response calibration worksheet
 
-This exercise is a companion to the 24 scored questions. Use it to see what an exact-answer test misses and to calibrate human raters for a later release. It does not contribute to the published model ranking.
+This exercise is a companion to the 24 scored questions. Use it to see what an exact-answer test misses and to calibrate human raters for a later release. Only the 24 exact-answer questions contribute to the published ranking.
 
 ## Four prompts
 

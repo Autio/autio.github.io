@@ -12,7 +12,10 @@ import re
 ROOT = Path(__file__).resolve().parent
 LABELS = "ABCD"
 PACKETS = "AB"
-CHOICE = re.compile(r"\b(H\d{2})\s*[:=]\s*([A-D])\b", re.IGNORECASE)
+CHOICE = re.compile(
+    r"^[ \t]*(?:[-*][ \t]+)?[*`]*(H\d{2})[ \t]*(?:[:=][ \t]*([A-D])\b|\.[ \t]*([A-D])(?=[.)]|[ \t]*$))",
+    re.IGNORECASE | re.MULTILINE,
+)
 PROMPT = """Answer this packet of 12 independent problems in Hegelian interpretation and reasoning. Use only the presented facts. Some questions concern an interpretation or analogy, rather than a claim about Hegel's entire system. Choose the single most defensible option for each question. Do not use search or external tools. Output one line per question in the format H00: A (with the actual question ID and answer letter). Do not include explanations or examples in your output."""
 
 
@@ -59,8 +62,8 @@ def make_packet(items, packet):
 
 def parse_answers(raw_response, expected):
     choices = defaultdict(list)
-    for item_id, choice in CHOICE.findall(raw_response):
-        choices[item_id.upper()].append(choice.upper())
+    for item_id, explicit, enumerated in CHOICE.findall(raw_response):
+        choices[item_id.upper()].append((explicit or enumerated).upper())
     wrong_packet = sorted(choices.keys() - expected)
     ambiguous = sorted(item_id for item_id in expected if len(set(choices[item_id])) > 1)
     missing = sorted(item_id for item_id in expected if not choices[item_id])
@@ -72,11 +75,11 @@ def model_result(entry, items, submissions, prompts):
     answers, issues, replay = {}, {}, {}
     for packet in PACKETS:
         path = submissions.parent / entry["responses"][packet]
-        raw = path.read_text(encoding="utf-8")
+        raw = path.read_bytes()
         expected = {item["id"] for item in items if item["packet"] == packet}
-        parsed, issues[packet] = parse_answers(raw, expected)
+        parsed, issues[packet] = parse_answers(raw.decode("utf-8"), expected)
         answers.update(parsed)
-        replay[packet] = {"path": entry["responses"][packet], "sha256": digest(raw.encode())}
+        replay[packet] = {"path": entry["responses"][packet], "sha256": digest(raw)}
     pairs, domains = defaultdict(list), defaultdict(list)
     item_results = {}
     for item in items:
@@ -114,6 +117,20 @@ def pairwise(left, right):
     }
 
 
+def length_controls(items):
+    controls = {}
+    for name, select in (("shortest", min), ("longest", max)):
+        pairs = defaultdict(list)
+        for item in items:
+            chosen = select(range(4), key=lambda index: len(item["options"][index]))
+            pairs[item["pair"]].append(LABELS[chosen] == item["answer"])
+        controls[name] = {
+            "items_correct": sum(sum(values) for values in pairs.values()),
+            "pairs_correct": sum(all(values) for values in pairs.values()),
+        }
+    return controls
+
+
 def report(benchmark, items, submissions):
     manifest = load(submissions)
     entries = manifest["runs"]
@@ -146,6 +163,7 @@ def report(benchmark, items, submissions):
         "pairs": len({item["pair"] for item in items}),
         "tracks": tracks,
         "comparisons": comparisons,
+        "option_length_controls": length_controls(items),
     }
 
 
