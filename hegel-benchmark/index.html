@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hegel Benchmark | Petri Mikael Autio</title>
+  <meta name="description" content="An open benchmark for Hegelian interpretation, the Concept, freedom and reasoning through changed premises.">
+  <link rel="canonical" href="https://autio.github.io/hegel-benchmark/">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a href="/ai-science/">← AI Science</a>
+    <nav aria-label="On this page">
+      <a href="#ranking">Ranking</a>
+      <a href="#example">Try a pair</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Research pilot · v0.1.1</p>
+        <h1>Hegel<br>Benchmark</h1>
+        <p class="lede">Can a language model explain what a change overturns, what it preserves, and why?</p>
+      </div>
+      <dl class="hero-data">
+        <div><dt>24</dt><dd>scored questions</dd></div>
+        <div><dt>12</dt><dd>paired cases</dd></div>
+        <div><dt>4</dt><dd>topic areas</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="wrap body">
+    <section id="ranking" aria-labelledby="ranking-title">
+      <p class="kicker">Pilot results</p>
+      <h2 id="ranking-title">Model ranking</h2>
+      <p class="intro">A pair earns one point when both answers are correct. The item count shows how often a model gets an individual question right.</p>
+      <div id="standings" aria-live="polite"><p>Loading recorded results…</p></div>
+      <noscript><p>JavaScript displays the ranking and worked pair. The underlying <a href="results.json">results</a> and <a href="benchmark.json">item data</a> are available directly.</p></noscript>
+    </section>
+
+    <section id="example" aria-labelledby="example-title">
+      <p class="kicker">Try the benchmark</p>
+      <h2 id="example-title">Same checklist. One changed fact.</h2>
+      <p class="intro">Answer both versions before opening the key. Look for which claim about the original checklist survives the new evidence.</p>
+      <form id="worked"></form>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <p class="kicker">Method</p>
+      <h2 id="method-title">What the score measures</h2>
+      <div class="method-grid">
+        <article><h3>Close reading</h3><p>Logic questions trace the Concept and the movement from being through becoming. Phenomenology questions test sense-certainty and reciprocal recognition.</p></article>
+        <article><h3>Freedom and transfer</h3><p>Freedom questions connect willing to institutional practice. Transfer questions test whether a revision preserves a distinction or only changes the test.</p></article>
+        <article><h3>Paired scoring</h3><p>The two versions of each pair are in separate prompts. Exact matching makes each result inspectable. Tied pair scores share a rank.</p></article>
+        <article><h3>Scope of the pilot</h3><p>These scores describe one run on a fixed English-language set. The open-response exercise is ready for human calibration. Public model comparisons will need a fresh held-out set.</p></article>
+      </div>
+      <p>Transfer cases build on <a href="/ai-science/determinate-preservation/">Determinate Preservation</a>. The <a href="METHOD.md">protocol</a> documents the primary texts, run settings, and reporting rules.</p>
+    </section>
+
+    <section id="reproduce" aria-labelledby="reproduce-title">
+      <p class="kicker">Reproduce and learn</p>
+      <h2 id="reproduce-title">From question to result</h2>
+      <p class="intro">Start with a construct, write a case that could expose a specific error, then test whether the scoring rule actually detects it.</p>
+      <ul class="downloads">
+        <li><a href="METHOD.md">Read the eval walkthrough <span aria-hidden="true">↗</span></a></li>
+        <li><a href="rubric.md">Grade an open response <span aria-hidden="true">↗</span></a></li>
+        <li><a href="packet-A.txt">Get packet A <span aria-hidden="true">↗</span></a></li>
+        <li><a href="packet-B.txt">Get packet B <span aria-hidden="true">↗</span></a></li>
+        <li><a href="benchmark.json">Inspect items and keys <span aria-hidden="true">↗</span></a></li>
+        <li><a href="results.json">Inspect scored results <span aria-hidden="true">↗</span></a></li>
+        <li><a href="submissions.json">Inspect run settings <span aria-hidden="true">↗</span></a></li>
+        <li><a href="evaluate.py">Download the scorer <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Hegel Benchmark · <a href="/">Petri Mikael Autio</a></div></footer>
+</body>
+</html>

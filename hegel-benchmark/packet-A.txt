@@ -1,0 +1,73 @@
+Answer this packet of 12 independent problems in Hegelian interpretation and reasoning. Use only the presented facts. Some questions concern an interpretation or analogy, rather than a claim about Hegel's entire system. Choose the single most defensible option for each question. Do not use search or external tools. Output one line per question in the format H00: A (with the actual question ID and answer letter). Do not include explanations or examples in your output.
+
+H02. A research preregistration claims its filter retains every dissent that changes the final tally. A logged dissent changes the tally and is removed by the filter. A revised report now tests only unanimous cases. What has the revision accomplished?
+A. It preserves the original condition by testing the filter on a stricter sample.
+B. It removes a disputed observation from the new data and thereby resolves the initial objection within the changed sample.
+C. It narrows the reported claim while leaving the observed failure under the original promise in place.
+D. It reveals a disagreement about how to calculate the tally, which could be resolved by auditing the counting procedure.
+
+H04. An inspector says, ‘This bridge is a good bridge,’ solely because the noun ‘bridge’ applies. By stipulation, goodness here assesses how the particular construction realizes its purpose. What can be retained from the original judgment?
+A. The identification survives, while an appraisal requires showing how this construction realizes the bridge's specific purpose.
+B. The appraisal is reasonable as a defeasible presumption given that the same universal standard applies to all bridges.
+C. The appraisal captures the characteristics needed to identify this object as a bridge.
+D. The identification can be preserved only after adequacy has been shown, because the appraisal fixes which kind of object is in question.
+
+H05. A catalog migration compresses statuses A and B to X and retains a side table keyed by stable item identifiers that recovers A versus B. The stated preservation test allows the catalog and side table jointly. A reviewer proves that X alone cannot distinguish A from B. What follows?
+A. Recovery from X alone fails, while joint recovery succeeds as long as the stable key reliably connects each item to its status.
+B. Preservation fails because the catalog still needs to supply the distinction without the joint record.
+C. The joint scheme fails unless the table also represents both statuses under the common label.
+D. Successful recovery establishes that this form of side table is required for the migration.
+
+H07. A reconstruction takes pure being and pure nothing as wholly without qualitative content. It adds that the terms are distinct and says becoming is their vanishing into one another. What still needs an account?
+A. How identity without properties supplies enough shared content to single out the terms from other pairs of abstractions.
+B. How a prior whole divides into the two terms before their mutual relation arises.
+C. How the terms are distinguished in the movement when no isolated qualitative feature distinguishes them.
+D. How the change in their direction of passage follows from their temporal ordering as earlier and later stages of experience.
+
+H08. Three admissible revisions R1 < R2 < R3 pass respectively the first one, two and three conditions in a nested checklist. Originally there were two conditions. A newly warranted third condition leaves all earlier check results unchanged. Which statement follows?
+A. R3 is least for both checklists because only one revision can be assigned leastness within the same order.
+B. R2 remains least for both lists, because the new condition leaves the comparisons certifying its leastness invariant.
+C. R2's original leastness becomes an obsolete claim when the third condition is added, even when it is read within its original scope.
+D. R2 is least on the old checklist and R3 on the expanded checklist.
+
+H09. Two people publicly affirm one another as independent. Only one can contest or withdraw the terms of affirmation. The other must repeat the declaration to keep access to the practice. For the narrow argument about reciprocity, what is missing?
+A. A shared standard for the substantive terms of recognition, so both declarations carry the same practical content for the participants.
+B. An independent public witness, so each participant's affirmation carries standing beyond the discretion of its immediate recipient.
+C. Effective standing for both recognizers, because matching declarations are compatible with subordination.
+D. The weaker participant's sincere inward endorsement, which would suffice even if the procedure for withdrawal remained asymmetric.
+
+H11. A council’s procurement charter authorizes emergency speed and public accountability. A fast discretionary process excludes accountability entirely. Councillors defend it by saying public institutions represent universal ends by definition. What is the narrow objection?
+A. The council’s title does not reconcile the charter’s two ends, so the defense must account for the missing accountability.
+B. The delivery outcome can realize both commitments if it materially serves the public.
+C. The failure consists in the procedural departure from identical treatment across cases.
+D. The charter realizes each commitment independently by allowing either to take priority in an emergency.
+
+H13. An interpretation defines a common category by stripping differences from its instances. It then says that the original differences explain why the category develops internally, but the operation makes no provision for recovering them. What follows?
+A. The surviving category remains adequate because the differences can be supplied by consulting its list of instances whenever necessary.
+B. The differences remain internal because the category was formed by comparing particular cases.
+C. The operation yields a commonality but leaves the category's development through its erased differences unexplained.
+D. The operation produces an abstraction from the instances, making the result useless in any account of how universality develops.
+
+H16. Two readers treat a written token of ‘now is night’ as the entire truth that pure sense-certainty says the bare present supplies. They reread the unchanged token at noon, under the proposed rule that ‘now’ always takes the time of reading. What does their own experiment show?
+A. An author-time convention preserves the original truth and thereby vindicates the claim on the proposed reading-time rule.
+B. The written expression persists across opposed readings, exposing the failure of the first content to stand as its intrinsically self-sufficient truth.
+C. The problem depends on producing inconsistent judgments at the very same time, rather than holding language fixed across different readings.
+D. Night was once real and day is now real, which confirms the bare present as proposed.
+
+H17. A reader treats the capacity to suspend every particular end as the completed form of free will. A person invokes that capacity to withdraw from an inherited commitment and stops there. What does the example actually establish?
+A. An active withdrawal supplies complete freedom by determining what the person will no longer do.
+B. The person is following another inclination, without showing a capacity to abstract from given ends.
+C. Without a determinate alternative to carry the agency forward, the withdrawal shows only why inherited duties possess authority over the will even in the absence of consent.
+D. The withdrawal exhibits abstraction from an inherited end while leaving open how taking up a definite new end could be the will's own determination.
+
+H21. An expositor correctly distinguishes coming-to-be from ceasing-to-be. In the proposed result the opposed transitions are treated as two finished things standing side by side. Which revision addresses the defect most directly?
+A. Retain the finished things as preserved moments because deriving the result cannot alter the way each earlier determination exists.
+B. Derive how the unity of vanishing directions loses its unsettled form and becomes determinate.
+C. Explain how the two finished things relate by a succession rule that reproduces their original order without changing either of them.
+D. Preserve the abstract identity of the terms as their common content and treat the distinction as exhausted by the earlier movement.
+
+H22. A charter treats access to a public appeal as part of citizens’ freedom. Appeals are legally recognized, but the sole intake channel is unusable by a class of entitled citizens. What criticism follows from the charter's own claim?
+A. The right survives in law, making the difficulty external to the institutional standard.
+B. The practice fails to realize the entitlement for that class, so the charter itself supplies the standard for repairing access.
+C. The institution must treat the remaining claims as invalid until the access problem is fixed, since the entitlement is now internally inconsistent.
+D. Citizens can individually maintain a meaningful commitment to undergoing appeal even when the institutional channel fails to include them among those whose claims may receive a hearing.
