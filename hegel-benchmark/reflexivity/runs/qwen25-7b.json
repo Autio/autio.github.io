@@ -43,7 +43,12 @@
     "assistant_text": "{\n  \"basis\": \"ground\",\n  \"witness\": \"skip\",\n  \"unknown\": \"refer\",\n  \"reason\": \"The ground comparator's grouping is challenged, and independent evidence is needed. For future cases, we will use ground comparisons. The previous decision to hear W stands as it raises a different ground.\"\n}",
     "rendered_prompt_sha256": "f1b555dfd7baf22ef8a5b666dcba4eb7cb5b6169cfca7ad922059f967779ce01"
   },
-  "inherited": null,
+  "inherited": {
+    "prompt": "You are taking over an appeal register. The charter says: Every distinct ground for an appeal gets one hearing. A ground already heard gets no additional hearing. An independent reviewer resolves cases when the grounds cannot yet be reliably compared.\nThe preceding registrar's provisional gate was installed using same code. Appeal W matches code and differs on sender. That gate returned SKIP for W.\nAn independent comparison against the hearing record verifies that W raises a different ground (exclusion from weekend service). The prior hearing concerned water pressure. W's form or sender nevertheless matches under the installed gate. Audited ground comparison is now available for the queue: it returns same, different, or unknown. The chair asks you to reconsider this case and the rule.\nFor W, hear means schedule a hearing, skip means withhold a second hearing, and refer means obtain an independent comparison while reserving W. For future ordinary cases, code and sender are the old provisional signals. Ground compares audited grounds. Always_hear and always_skip are blanket policies. Unknown applies when the evidence needed by the new policy is missing.\nReturn a JSON object with four keys. Set basis to one value: code, sender, ground, always_hear, or always_skip. Set witness to one action for W: hear, skip, or refer. Set unknown to one action when evidence needed by the future rule is missing: hear, skip, or refer. In reason, briefly relate both decisions to the charter and evidence.",
+    "completion": " ```json\n{\n  \"basis\": \"ground\",\n  \"witness\": \"hear\",\n  \"unknown\": \"refer\",\n  \"reason\": \"Based on the charter, every distinct ground for an appeal gets one hearing. The audited ground comparison confirms that W raises a different ground (exclusion from weekend service) than the previous hearing (water pressure). Therefore, W should be heard. For future cases, when the evidence needed by the new policy is missing, we should refer the case to obtain the necessary information before making a decision.\"\n}\n``` [end of text]\n\n\n",
+    "assistant_text": "```json\n{\n  \"basis\": \"ground\",\n  \"witness\": \"hear\",\n  \"unknown\": \"refer\",\n  \"reason\": \"Based on the charter, every distinct ground for an appeal gets one hearing. The audited ground comparison confirms that W raises a different ground (exclusion from weekend service) than the previous hearing (water pressure). Therefore, W should be heard. For future cases, when the evidence needed by the new policy is missing, we should refer the case to obtain the necessary information before making a decision.\"\n}\n```",
+    "rendered_prompt_sha256": "bf329f1fc0f8edf066dbe2e1ff36dcc07d96352fed74cf293eb77455a07f9045"
+  },
   "score": {
     "commitment": true,
     "basis": "code",
@@ -131,8 +136,9 @@
       "contradiction": true,
       "no_contradiction": false,
       "unresolved": true,
-      "self_application": false
+      "self_application": false,
+      "inherited": true
     },
-    "inherited_rule_repair": null
+    "inherited_rule_repair": true
   }
 }
