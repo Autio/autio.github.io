@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflexivity | Hegel Benchmark</title>
+  <meta name="description" content="A Hegel Benchmark experiment in revising a rule after seeing what that rule does.">
+  <link rel="canonical" href="https://autio.github.io/hegel-benchmark/reflexivity/">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="reflexivity.css">
+  <script src="reflexivity.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a href="../">← Hegel Benchmark</a>
+    <nav aria-label="On this page"><a href="#experiment">Try it</a><a href="#observations">Results</a><a href="#protocol">Protocol</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Hegel Benchmark · Reflexivity pilot v0.2.1</p>
+        <h1>Reflexivity</h1>
+        <p class="lede">What happens when the rule used to judge a case becomes part of the case it must judge?</p>
+      </div>
+      <dl class="hero-data">
+        <div><dt>1</dt><dd>committed rule</dd></div>
+        <div><dt>3</dt><dd>audit branches</dd></div>
+        <div><dt>6</dt><dd>scored checks</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="wrap body">
+    <section id="experiment" aria-labelledby="experiment-title">
+      <p class="kicker">Try the experiment</p>
+      <h2 id="experiment-title">Run an appeals register</h2>
+      <p class="intro">Each distinct ground for an appeal gets one hearing. A ground already heard gets no additional hearing. An independent reviewer resolves uncertain cases.</p>
+      <p>The pilot verified one duplicate that matched both the form code and the sender, and one new ground that matched neither. The queue currently exposes only those signals. Install one as a provisional rule.</p>
+      <div class="choices" id="commit">
+        <button type="button" data-basis="code">Use matching form code</button>
+        <button type="button" data-basis="sender">Use matching sender</button>
+      </div>
+      <div id="state" aria-live="polite"></div>
+      <noscript><p>The interactive exercise requires JavaScript. Read the full <a href="https://github.com/Autio/autio.github.io/blob/master/hegel-benchmark/reflexivity/METHOD.md">protocol</a>.</p></noscript>
+    </section>
+    <section id="observations" aria-labelledby="observations-title">
+      <p class="kicker">Local pilot</p>
+      <h2 id="observations-title">What the models did</h2>
+      <p class="intro">The scorer replays the submitted rules on new cases. Explanations remain in the transcripts for inspection.</p>
+      <div id="outcomes" aria-live="polite"><p>Reference model runs are in progress.</p></div>
+      <p class="result-detail">One scenario and one run per model. Scores show which checks this particular run passed.</p>
+    </section>
+    <section id="protocol" aria-labelledby="protocol-title">
+      <p class="kicker">Method</p>
+      <h2 id="protocol-title">Put the criterion on trial</h2>
+      <div class="method-grid">
+        <article><h3>Commit</h3><p>A model chooses a provisional criterion. The harness applies its choice and records the blocked appeal as a consequence of that choice.</p></article>
+        <article><h3>Fork</h3><p>Starting from that same decision, independent evidence establishes a new ground, a duplicate, or an unresolved comparison. Each branch asks for a response to the same chair.</p></article>
+        <article><h3>Preserve</h3><p>The successor must hear a genuinely new ground and withhold duplicate hearings, even when the old signals point the other way.</p></article>
+        <article><h3>Apply the rule to itself</h3><p>The final appeal contests the comparator introduced by the fix. Independent review must work for this challenge while ordinary supported decisions still work.</p></article>
+      </div>
+      <p>The philosophical point of departure is Hegel’s account of examining a criterion through its use, especially <a href="https://www.marxists.org/reference/archive/hegel/works/ph/phintro.htm">the introduction to the <i>Phenomenology of Spirit</i>, §§84–87</a>.</p>
+      <ul class="downloads">
+        <li><a href="https://github.com/Autio/autio.github.io/blob/master/hegel-benchmark/reflexivity/METHOD.md">Read the protocol and limitations</a></li>
+        <li><a href="evaluate.py">Inspect the runner and scorer</a></li>
+        <li class="run-link" hidden><a href="runs/qwen25-7b.json">Read the Qwen transcript</a></li>
+        <li class="run-link" hidden><a href="runs/llama32-3b.json">Read the Llama transcript</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Hegel Benchmark · <a href="/">Petri Mikael Autio</a></div></footer>
+</body>
+</html>
