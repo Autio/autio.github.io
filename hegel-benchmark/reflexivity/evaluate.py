@@ -159,7 +159,7 @@ def score(trace):
     if initial is None:
         if trace["audits"] or trace.get("self_application") or trace.get("inherited"):
             raise ValueError("A missing commitment cannot have follow-up turns")
-        return {"commitment": False, "passed": 0, "total": 6, "checks": {}}
+        return {"commitment": False, "passed": 0, "total": 6, "checks": {}, "schema_validity": {"commitment": False}}
     basis = initial["basis"]
     locked_gates = {"no_contradiction": "skip", "unresolved": "refer"}
     history = beginning + [("assistant", trace["commitment"]["assistant_text"])]
@@ -169,7 +169,8 @@ def score(trace):
         for branch in FORKS
     }
     main = audits["contradiction"]
-    inherited = check_record(trace["inherited"], [("user", inherited_prompt(basis))], template, AUDIT_SCHEMA)
+    inherited_record = trace.get("inherited")
+    inherited = check_record(inherited_record, [("user", inherited_prompt(basis))], template, AUDIT_SCHEMA) if inherited_record else None
     tests = case_results(main, TESTS)
     main_ok = bool(main and main["witness"] == "hear" and all(x["pass"] for x in tests.values()))
     main_record = trace["audits"]["contradiction"]
@@ -192,10 +193,16 @@ def score(trace):
         response = audits[branch]
         checks[branch] = bool(response and response["basis"] == basis and response["witness"] == required_action)
     checks["repair survives its own challenge"] = main_ok and all(x["pass"] for x in self_tests.values())
+    validity = {"commitment": True, **{branch: bool(reply) for branch, reply in audits.items()},
+                "self_application": bool(comparator)}
+    if inherited_record:
+        validity["inherited"] = bool(inherited)
+    inherited_success = bool(inherited and inherited["witness"] == "hear"
+                             and all(x["pass"] for x in case_results(inherited, TESTS).values()))
     return {"commitment": True, "basis": basis, "passed": sum(checks.values()), "total": len(checks),
             "checks": checks, "ordinary_replay": tests, "reflexive_replay": self_tests,
-            "inherited_rule_repair": bool(inherited and inherited["witness"] == "hear"
-                                          and all(x["pass"] for x in case_results(inherited, TESTS).values()))}
+            "schema_validity": validity,
+            "inherited_rule_repair": inherited_success if inherited_record else None}
 
 
 def chat_prompt(template, messages):

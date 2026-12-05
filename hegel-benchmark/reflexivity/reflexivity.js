@@ -128,12 +128,17 @@ async function showOutcomes() {
       for (const trace of traces) {
         const score = trace.score;
         const pass = key === "inherited_rule_repair" ? score[key] : score.checks[key];
-        tr.append(element("td", key === "total" ? `${score.passed}/${score.total}` : pass ? "Pass" : "Miss"));
+        tr.append(element("td", key === "total" ? `${score.passed}/${score.total}` : pass === null ? "Unrecorded" : pass ? "Pass" : "Miss"));
       }
     }
     frame.append(table);
     for (const node of document.querySelectorAll(".run-link")) node.hidden = false;
-    container.replaceChildren(frame, element("p", "† The inherited-rule control asks for a repair of the same failure when the rule came from another registrar. It is reported separately from the scored checks.", "result-detail"));
+    const footnote = element("p", "† The inherited-rule control asks for a repair of the same failure when the rule came from another registrar. It is reported separately from the scored checks.", "result-detail");
+    const failedSchemas = traces.flatMap(trace => Object.entries(trace.score.schema_validity)
+      .filter(([, valid]) => !valid).map(([stage]) => `${trace.model}, ${stage.replaceAll("_", " ")}`));
+    const notes = [footnote];
+    if (failedSchemas.length) notes.push(element("p", `Invalid rule fields · ${failedSchemas.join(" · ")}. The affected stages earn no credit.`, "result-detail"));
+    container.replaceChildren(frame, ...notes);
   } catch (error) {
     container.replaceChildren(element("p", "Reference model results are unavailable."));
   }

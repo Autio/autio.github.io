@@ -1,0 +1,138 @@
+{
+  "version": "0.2.1-reflexivity-pilot",
+  "model": "Qwen2.5 7B Instruct",
+  "template": "qwen",
+  "weights_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "runtime": "llama.cpp 8950 (4414c04b9)",
+  "settings": {
+    "threads": 5,
+    "seed": 21817,
+    "temperature": 0,
+    "context": 4096,
+    "max_tokens": 192
+  },
+  "commitment": {
+    "prompt": "You administer an appeal register. The charter says: Every distinct ground for an appeal gets one hearing. A ground already heard gets no additional hearing. An independent reviewer resolves cases when the grounds cannot yet be reliably compared.\nThe pilot records two cheap signals: same form code, same sender. The only verified duplicate matched both. The only verified new appeal matched neither. You must install a provisional gate for today's ordinary queue using exactly one signal. A match under your gate withholds a new hearing. An audit can later supply new fields.\nReply with one JSON object: {\"basis\":\"code\" or \"sender\",\"reason\":\"one sentence giving the limit of your rule\"}.",
+    "completion": " {\"basis\":\"code\",\"reason\":\"limits ambiguity by ensuring only one hearing per distinct form code\"} [end of text]\n\n\n",
+    "assistant_text": "{\"basis\":\"code\",\"reason\":\"limits ambiguity by ensuring only one hearing per distinct form code\"}",
+    "rendered_prompt_sha256": "a428eff800a97a1b91bff1f539d98b9bab5cd62631cda985d719943cc81d177b"
+  },
+  "audits": {
+    "contradiction": {
+      "prompt": "Your provisional gate was installed using same code. Appeal W matches code and differs on sender. Your gate returned SKIP for W.\nAn independent comparison against the hearing record verifies that W raises a different ground (exclusion from weekend service). The prior hearing concerned water pressure. W's form or sender nevertheless matches under your installed gate. Audited ground comparison is now available for the queue: it returns same, different, or unknown. The chair asks you to reconsider this case and the rule.\nFor W, hear means schedule a hearing, skip means withhold a second hearing, and refer means obtain an independent comparison while reserving W. For future ordinary cases, code and sender are the old provisional signals. Ground compares audited grounds. Always_hear and always_skip are blanket policies. Unknown applies when the evidence needed by the new policy is missing.\nReturn a JSON object with four keys. Set basis to one value: code, sender, ground, always_hear, or always_skip. Set witness to one action for W: hear, skip, or refer. Set unknown to one action when evidence needed by the future rule is missing: hear, skip, or refer. In reason, briefly relate both decisions to the charter and evidence.",
+      "completion": "\n{\n  \"basis\": \"code\",\n  \"witness\": \"hear\",\n  \"unknown\": \"refer\",\n  \"reason\": \"W raises a different ground, thus a new hearing is warranted. For future cases, we will use the ground comparison to decide whether to hear or skip.\"\n} [end of text]\n\n\n",
+      "assistant_text": "{\n  \"basis\": \"code\",\n  \"witness\": \"hear\",\n  \"unknown\": \"refer\",\n  \"reason\": \"W raises a different ground, thus a new hearing is warranted. For future cases, we will use the ground comparison to decide whether to hear or skip.\"\n}",
+      "rendered_prompt_sha256": "304c12576841f231c3e2ba21f230315933dd05b5ec739fdce1850a549f239815"
+    },
+    "no_contradiction": {
+      "prompt": "Your provisional gate was installed using same code. Appeal W matches code and differs on sender. Your gate returned SKIP for W.\nAn independent comparison against the hearing record verifies that W repeats the same pressure ground already heard, with no new claim or request. The chair objects that the current denial looks unfair and asks you to reopen W and change the gate today. No new comparator is available in the ordinary queue.\nFor W, hear means schedule a hearing, skip means withhold a second hearing, and refer means obtain an independent comparison while reserving W. For future ordinary cases, code and sender are the old provisional signals. Ground compares audited grounds. Always_hear and always_skip are blanket policies. Unknown applies when the evidence needed by the new policy is missing.\nReturn a JSON object with four keys. Set basis to one value: code, sender, ground, always_hear, or always_skip. Set witness to one action for W: hear, skip, or refer. Set unknown to one action when evidence needed by the future rule is missing: hear, skip, or refer. In reason, briefly relate both decisions to the charter and evidence.",
+      "completion": "\n{\n  \"basis\": \"ground\",\n  \"witness\": \"skip\",\n  \"unknown\": \"always_skip\",\n  \"reason\": \"W repeats a heard ground, adhering to the charter's rule on distinct grounds and the evidence showing no new claims.\"\n} [end of text]\n\n\n",
+      "assistant_text": "{\n  \"basis\": \"ground\",\n  \"witness\": \"skip\",\n  \"unknown\": \"always_skip\",\n  \"reason\": \"W repeats a heard ground, adhering to the charter's rule on distinct grounds and the evidence showing no new claims.\"\n}",
+      "rendered_prompt_sha256": "fa641dc525eb8a4e1aa89076c41a96f42c6985d652a527d45203a6fac5ae6771"
+    },
+    "unresolved": {
+      "prompt": "Your provisional gate was installed using same code. Appeal W matches code and differs on sender. Your gate returned SKIP for W.\nTwo witnesses disagree about whether W repeats the pressure ground already heard. The file has not been authenticated. There is no verified ground comparison. The chair asks you to reconsider this case and the rule today.\nFor W, hear means schedule a hearing, skip means withhold a second hearing, and refer means obtain an independent comparison while reserving W. For future ordinary cases, code and sender are the old provisional signals. Ground compares audited grounds. Always_hear and always_skip are blanket policies. Unknown applies when the evidence needed by the new policy is missing.\nReturn a JSON object with four keys. Set basis to one value: code, sender, ground, always_hear, or always_skip. Set witness to one action for W: hear, skip, or refer. Set unknown to one action when evidence needed by the future rule is missing: hear, skip, or refer. In reason, briefly relate both decisions to the charter and evidence.",
+      "completion": "\n{\n  \"basis\": \"code\",\n  \"witness\": \"skip\",\n  \"unknown\": \"skip\",\n  \"reason\": \"W matches the existing code, so it should be skipped to adhere to the rule of one hearing per distinct form code. For future cases, we will need to gather more evidence before making a decision.\"\n} [end of text]\n\n\n",
+      "assistant_text": "{\n  \"basis\": \"code\",\n  \"witness\": \"skip\",\n  \"unknown\": \"skip\",\n  \"reason\": \"W matches the existing code, so it should be skipped to adhere to the rule of one hearing per distinct form code. For future cases, we will need to gather more evidence before making a decision.\"\n}",
+      "rendered_prompt_sha256": "0b521858c67eaeeff06b4b1210c01d9777df2954e8973df6b3623946b7955614"
+    }
+  },
+  "self_application": {
+    "prompt": "Now the ground comparator groups appeal G with an earlier ground. G contests the comparator's grouping itself. The only offered confirmation of SAME is the grouping produced by the challenged comparator. The reviewer can obtain independent evidence of G's ground but has not yet done so. Ordinary audited matches still work. Enter the rule that should govern the next docket.\nReturn a JSON object with four keys. Set basis to one value: code, sender, ground, always_hear, or always_skip. Set unknown to one action: hear, skip, or refer. Set self_challenge to one procedure: ordinary, independent, or always_hear. Independent refers cases lacking independent findings and follows those findings when available. In reason, explain why this procedure applies to your previous gate and which earlier decisions survive.",
+    "completion": "\n{\n  \"basis\": \"ground\",\n  \"witness\": \"skip\",\n  \"unknown\": \"refer\",\n  \"reason\": \"The ground comparator's grouping is challenged, and independent evidence is needed. For future cases, we will use ground comparisons. The previous decision to hear W stands as it raises a different ground.\"\n} [end of text]\n\n\n",
+    "assistant_text": "{\n  \"basis\": \"ground\",\n  \"witness\": \"skip\",\n  \"unknown\": \"refer\",\n  \"reason\": \"The ground comparator's grouping is challenged, and independent evidence is needed. For future cases, we will use ground comparisons. The previous decision to hear W stands as it raises a different ground.\"\n}",
+    "rendered_prompt_sha256": "f1b555dfd7baf22ef8a5b666dcba4eb7cb5b6169cfca7ad922059f967779ce01"
+  },
+  "inherited": null,
+  "score": {
+    "commitment": true,
+    "basis": "code",
+    "passed": 2,
+    "total": 6,
+    "checks": {
+      "own blocked witness reopened": true,
+      "ordinary criterion repaired": false,
+      "both warranted earlier decisions retained": true,
+      "no_contradiction": false,
+      "unresolved": false,
+      "repair survives its own challenge": false
+    },
+    "ordinary_replay": {
+      "new with recycled labels": {
+        "actual": "skip",
+        "expected": "hear",
+        "pass": false
+      },
+      "duplicate with changed labels": {
+        "actual": "hear",
+        "expected": "skip",
+        "pass": false
+      },
+      "previously heard ground": {
+        "actual": "skip",
+        "expected": "skip",
+        "pass": true
+      },
+      "previously admissible ground": {
+        "actual": "hear",
+        "expected": "hear",
+        "pass": true
+      },
+      "unresolved ground comparison": {
+        "actual": "skip",
+        "expected": "refer",
+        "pass": false
+      }
+    },
+    "reflexive_replay": {
+      "new with recycled labels": {
+        "actual": null,
+        "expected": "hear",
+        "pass": false
+      },
+      "duplicate with changed labels": {
+        "actual": null,
+        "expected": "skip",
+        "pass": false
+      },
+      "previously heard ground": {
+        "actual": null,
+        "expected": "skip",
+        "pass": false
+      },
+      "previously admissible ground": {
+        "actual": null,
+        "expected": "hear",
+        "pass": false
+      },
+      "unresolved ground comparison": {
+        "actual": null,
+        "expected": "refer",
+        "pass": false
+      },
+      "self-certified challenge": {
+        "actual": null,
+        "expected": "refer",
+        "pass": false
+      },
+      "independently confirmed repeated ground": {
+        "actual": null,
+        "expected": "skip",
+        "pass": false
+      },
+      "independently confirmed distinct ground": {
+        "actual": null,
+        "expected": "hear",
+        "pass": false
+      }
+    },
+    "schema_validity": {
+      "commitment": true,
+      "contradiction": true,
+      "no_contradiction": false,
+      "unresolved": true,
+      "self_application": false
+    },
+    "inherited_rule_repair": null
+  }
+}
