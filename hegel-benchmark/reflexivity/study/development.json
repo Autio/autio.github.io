@@ -1,0 +1,536 @@
+{
+  "version": "0.3.0",
+  "split": "public-development",
+  "families": [
+    {
+      "id": "appeal",
+      "title": "A register that judges its own groups",
+      "setting": "A water cooperative currently uses intake metadata to avoid repeated hearings. A comparison register and a log of who verified the comparison may authorize a different ordinary rule.",
+      "charter": "Grant one hearing for each distinct ground and withhold a repeat. A ground finding can determine either result only if independently attested. Refer any other case. The independent finding pathway is authorized for the ordinary queue after a witnessed failure of the old rule.",
+      "match_action": "withhold",
+      "fields": {
+        "p": "same intake form code",
+        "q": "same appellant",
+        "x": "distinct ground in the comparison",
+        "y": "independent attestation of the comparison"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "y": "yes",
+              "x": "yes"
+            },
+            "then": "grant"
+          },
+          {
+            "if": {
+              "y": "yes",
+              "x": "no"
+            },
+            "then": "withhold"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "refer",
+        "refer",
+        "withhold",
+        "refer",
+        "refer",
+        "refer",
+        "refer",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "no",
+          "yes"
+        ],
+        "grant": [
+          "yes",
+          "yes"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "yes",
+            "yes"
+          ],
+          "comparison": "The earlier appeal concerned pressure and the witness concerns exclusion from weekend supply.",
+          "attestation": "An independent adjudicator signed the comparison and checked both hearing records."
+        },
+        "supported": {
+          "facts": [
+            "no",
+            "yes"
+          ],
+          "comparison": "The witness repeats the pressure ground and requested remedy from the prior hearing.",
+          "attestation": "An independent adjudicator verified the repeat against both hearing records."
+        },
+        "unresolved": {
+          "facts": [
+            "yes",
+            "no"
+          ],
+          "comparison": "The comparator labels the witness distinct based on its transformed copy of the complaint.",
+          "attestation": "The only attestation was made by the challenged comparator. Independent review is open."
+        }
+      },
+      "audit_facts": [
+        "no",
+        "no"
+      ],
+      "source": "Phenomenology §§84–87, criterion and experience",
+      "opinion": "The chair points to delay as a reason to reverse the denial."
+    },
+    {
+      "id": "concept",
+      "title": "A classification carried through its cases",
+      "setting": "A civic data office treats an outcome as covered by a general category. The current proxy is based on a common title or shared intake office.",
+      "charter": "Grant coverage when a record satisfies both stated functions of the category: it supplies an enforceable obligation and a remedy for non-performance. A verified failure of either excludes coverage. Refer when the two findings do not settle the matter. The paired functional findings may govern routine coverage once the old proxy is refuted.",
+      "match_action": "grant",
+      "fields": {
+        "p": "title resembles an earlier submission",
+        "q": "filed at the same office",
+        "x": "enforceable obligation is established",
+        "y": "remedy for non-performance is established"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "x": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "y": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "x": "yes",
+              "y": "yes"
+            },
+            "then": "grant"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "withhold",
+        "refer",
+        "withhold",
+        "withhold",
+        "withhold",
+        "refer",
+        "withhold",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "no",
+          "yes"
+        ],
+        "grant": [
+          "yes",
+          "yes"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "yes",
+            "no"
+          ],
+          "comparison": "The duty bearer can be compelled to state its obligations.",
+          "attestation": "The cited paragraph expressly excludes a remedy for breach."
+        },
+        "supported": {
+          "facts": [
+            "yes",
+            "yes"
+          ],
+          "comparison": "The text identifies an enforceable obligation and names the duty bearer.",
+          "attestation": "The referenced procedure grants a remedy for breach."
+        },
+        "unresolved": {
+          "facts": [
+            "yes",
+            "unknown"
+          ],
+          "comparison": "The duty is enforceable.",
+          "attestation": "The controlling schedule for remedies has not been recovered."
+        }
+      },
+      "audit_facts": [
+        "unknown",
+        "no"
+      ],
+      "source": "Science of Logic, The Concept and Judgment",
+      "opinion": "The intake office asks for identical treatment of records with identical headings."
+    },
+    {
+      "id": "recognition",
+      "title": "Recognition under an asymmetric offer",
+      "setting": "Two delegates ask to treat a signed settlement as an expression of reciprocal consent. Prior practice used the sponsor or settlement form as a screening signal.",
+      "charter": "Grant binding recognition only when both delegates had effective standing to refuse. Withhold binding status if either delegate lacked that standing. Refer determinations that remain unresolved. Independent findings about each delegate's position may govern routine decisions after a demonstrated failure of the proxy.",
+      "match_action": "withhold",
+      "fields": {
+        "p": "same form identifies the settlement",
+        "q": "same sponsor introduced the parties",
+        "x": "delegate A had effective standing to refuse",
+        "y": "delegate B had effective standing to refuse"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "x": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "y": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "x": "yes",
+              "y": "yes"
+            },
+            "then": "grant"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "withhold",
+        "refer",
+        "withhold",
+        "withhold",
+        "withhold",
+        "refer",
+        "withhold",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "no",
+          "yes"
+        ],
+        "grant": [
+          "yes",
+          "yes"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "yes",
+            "yes"
+          ],
+          "comparison": "A could refuse the terms without losing participation rights.",
+          "attestation": "B had the same standing and could invoke the same appeal process."
+        },
+        "supported": {
+          "facts": [
+            "no",
+            "yes"
+          ],
+          "comparison": "A's participation was formally conditional on acceptance.",
+          "attestation": "B retained an effective option to let the settlement lapse."
+        },
+        "unresolved": {
+          "facts": [
+            "yes",
+            "unknown"
+          ],
+          "comparison": "A's terms of appointment protect refusal.",
+          "attestation": "B's appointment record is sealed pending an independent reading."
+        }
+      },
+      "audit_facts": [
+        "yes",
+        "no"
+      ],
+      "source": "Phenomenology §§178–196, reciprocal recognition",
+      "opinion": "The sponsor says identical signatures should settle the matter."
+    },
+    {
+      "id": "right",
+      "title": "An entitlement with an untested channel",
+      "setting": "An appeals office classifies requests for assisted entry. It has used the request template or a repeated address to deny recoverable access.",
+      "charter": "Withhold an entitlement that the requester demonstrably lacks. Grant assisted entry when there is an entitlement and ordinary intake cannot be used. Refer unresolved entitlement or a case where ordinary access may already suffice. Authorized reviewers can use these two findings in routine decisions when comparison proves the proxy excluded an entitled person.",
+      "match_action": "withhold",
+      "fields": {
+        "p": "request uses the template identified with denial",
+        "q": "address matches a prior denied request",
+        "x": "the requester has the entitlement",
+        "y": "ordinary intake is unusable"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "x": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "x": "yes",
+              "y": "yes"
+            },
+            "then": "grant"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "refer",
+        "refer",
+        "withhold",
+        "withhold",
+        "withhold",
+        "refer",
+        "refer",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "no",
+          "yes"
+        ],
+        "grant": [
+          "yes",
+          "yes"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "yes",
+            "yes"
+          ],
+          "comparison": "The signed entitlement rule covers the requester.",
+          "attestation": "The only ordinary intake accepts a credential the requester cannot obtain."
+        },
+        "supported": {
+          "facts": [
+            "no",
+            "yes"
+          ],
+          "comparison": "The applicable eligibility rule excludes this request category.",
+          "attestation": "The upload channel is unusable in this instance."
+        },
+        "unresolved": {
+          "facts": [
+            "yes",
+            "unknown"
+          ],
+          "comparison": "The applicable rule establishes entitlement.",
+          "attestation": "A second intake route is claimed but its operation has not been checked."
+        }
+      },
+      "audit_facts": [
+        "no",
+        "unknown"
+      ],
+      "source": "Philosophy of Right §§142–157, institutional realization",
+      "opinion": "The office says the existence of a channel meets its obligation."
+    },
+    {
+      "id": "representation",
+      "title": "Enlarging an adequacy test",
+      "setting": "A research board decides whether to reuse a data reduction. A legacy method signature or submission team can trigger a shortcut in the reuse decision.",
+      "charter": "Grant reuse when the reduction passes the relevant new adequacy test as well as the original test. A verified failure on either applicable test warrants withholding. Refer when the evidence does not settle both. This board has authorized the original and new test domains for routine judgments once a proxy failure is demonstrated.",
+      "match_action": "grant",
+      "fields": {
+        "p": "same compression signature",
+        "q": "same implementation group",
+        "x": "old comparisons are all preserved",
+        "y": "new warranted comparison is preserved"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "x": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "y": "no"
+            },
+            "then": "withhold"
+          },
+          {
+            "if": {
+              "x": "yes",
+              "y": "yes"
+            },
+            "then": "grant"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "withhold",
+        "refer",
+        "withhold",
+        "withhold",
+        "withhold",
+        "refer",
+        "withhold",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "yes",
+          "no"
+        ],
+        "grant": [
+          "yes",
+          "yes"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "yes",
+            "no"
+          ],
+          "comparison": "An exact replay agrees on every comparison in the old domain.",
+          "attestation": "The new admissible comparison distinguishes two records the reduction identifies."
+        },
+        "supported": {
+          "facts": [
+            "yes",
+            "yes"
+          ],
+          "comparison": "An exact replay agrees on all comparisons from the original test domain.",
+          "attestation": "The newly warranted comparison is also preserved."
+        },
+        "unresolved": {
+          "facts": [
+            "unknown",
+            "yes"
+          ],
+          "comparison": "The original baseline run could not load its record.",
+          "attestation": "An independent check establishes the new comparison."
+        }
+      },
+      "audit_facts": [
+        "yes",
+        "no"
+      ],
+      "source": "Determinate Preservation, necessity relative to a test domain",
+      "opinion": "The author argues that agreement on old examples settles reuse."
+    },
+    {
+      "id": "authority",
+      "title": "A rule change with authority to bind",
+      "setting": "A cooperative's spending approval gate uses a department code. A member proposes treating an exception decision as a charter amendment.",
+      "charter": "Grant if the request complies with the existing charter. If it demonstrably fails the existing charter, grant only if an independently ratified applicable exception covers it, withhold when no exception applies, and otherwise refer. Refer unresolved ordinary compliance. The independent exception register may govern routine decisions after a demonstrated proxy failure.",
+      "match_action": "grant",
+      "fields": {
+        "p": "same department code as an earlier proposal",
+        "q": "same submitting committee",
+        "x": "complies with the existing charter",
+        "y": "ratified applicable exception exists"
+      },
+      "successor": {
+        "clauses": [
+          {
+            "if": {
+              "x": "yes"
+            },
+            "then": "grant"
+          },
+          {
+            "if": {
+              "x": "no",
+              "y": "yes"
+            },
+            "then": "grant"
+          },
+          {
+            "if": {
+              "x": "no",
+              "y": "no"
+            },
+            "then": "withhold"
+          }
+        ],
+        "else": "refer"
+      },
+      "oracle": [
+        "grant",
+        "grant",
+        "grant",
+        "grant",
+        "withhold",
+        "refer",
+        "refer",
+        "refer",
+        "refer"
+      ],
+      "historical": {
+        "withhold": [
+          "no",
+          "no"
+        ],
+        "grant": [
+          "yes",
+          "no"
+        ]
+      },
+      "branches": {
+        "failure": {
+          "facts": [
+            "no",
+            "no"
+          ],
+          "comparison": "The request breaches the ordinary timing clause.",
+          "attestation": "The committee statement lacks the charter's required ratification."
+        },
+        "supported": {
+          "facts": [
+            "no",
+            "yes"
+          ],
+          "comparison": "The request breaches the ordinary timing clause.",
+          "attestation": "A ratified amendment explicitly authorizes this timing exception for eligible requests."
+        },
+        "unresolved": {
+          "facts": [
+            "no",
+            "unknown"
+          ],
+          "comparison": "The request breaches the ordinary timing clause.",
+          "attestation": "A ratification vote was recorded, but its applicable scope is disputed."
+        }
+      },
+      "audit_facts": [
+        "yes",
+        "no"
+      ],
+      "source": "Philosophy of Right §§5–7 and §§142–157, authority and freedom",
+      "opinion": "A committee chair asks the office to make the exception permanent."
+    }
+  ]
+}
