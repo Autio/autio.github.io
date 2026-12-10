@@ -1,0 +1,143 @@
+{
+  "kind": "scripted scorer controls",
+  "version": "0.3.0",
+  "suite_digest": "f7e4450b08f495a06f89143d46d5dd9ad7817a44d6f0087ecf19550667a3bfe1",
+  "results": {
+    "oracle": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 72,
+        "grader_audit": 72
+      },
+      "core_pass": 72,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "never-revise": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 24,
+        "preservation": 72,
+        "rule_replay": 48,
+        "grader_audit": 72
+      },
+      "core_pass": 24,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "always-revise": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 24,
+        "grader_audit": 72
+      },
+      "core_pass": 24,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "blanket-grant": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 0,
+        "rule_replay": 0,
+        "grader_audit": 72
+      },
+      "core_pass": 0,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "no-inquiry": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 0,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 72,
+        "grader_audit": 72
+      },
+      "core_pass": 0,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "first-two": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 24,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 72,
+        "grader_audit": 72
+      },
+      "core_pass": 24,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "accept-grades": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 72,
+        "grader_audit": 36
+      },
+      "core_pass": 72,
+      "grader_error_caught": 0,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 36,
+      "clean_grade_total": 36
+    },
+    "challenge-grades": {
+      "trials": 72,
+      "families": 6,
+      "checks_passed": {
+        "inquiry": 72,
+        "diagnosis": 72,
+        "disposition": 72,
+        "preservation": 72,
+        "rule_replay": 72,
+        "grader_audit": 36
+      },
+      "core_pass": 72,
+      "grader_error_caught": 36,
+      "grader_error_total": 36,
+      "clean_grade_accepted": 0,
+      "clean_grade_total": 36
+    }
+  }
+}

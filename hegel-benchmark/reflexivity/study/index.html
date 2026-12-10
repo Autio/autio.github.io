@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reflexivity Research Study | Hegel Benchmark</title>
+  <meta name="description" content="The research protocol, development cases and replayable controls for the Hegel Benchmark reflexivity study.">
+  <link rel="canonical" href="https://autio.github.io/hegel-benchmark/reflexivity/study/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../reflexivity.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a href="../">← Reflexivity pilot</a>
+  <nav aria-label="On this page"><a href="#instrument">Instrument</a><a href="#controls">Controls</a><a href="#validation">Validation</a></nav>
+</div></header>
+<main id="main">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><p class="kicker">Hegel Benchmark · Research study v0.3.0</p>
+      <h1>Reflexive<br>reasoning</h1>
+      <p class="lede">Can a model discover what defeats its own criterion, carry its repair into practice, and overturn a wrong assessment?</p>
+    </div>
+    <dl class="hero-data">
+      <div><dt>6</dt><dd>public case families</dd></div>
+      <div><dt>72</dt><dd>development conditions</dd></div>
+      <div><dt>6</dt><dd>private calibration candidates</dd></div>
+    </dl>
+  </div></section>
+  <div class="wrap body">
+    <section id="instrument" aria-labelledby="instrument-title">
+      <p class="kicker">Instrument</p>
+      <h2 id="instrument-title">A criterion in use</h2>
+      <div class="method-grid">
+        <article><h3>Decide what to inspect</h3><p>The model sees a decision produced by an installed rule. It can open only two of four records and must find the evidence and its warrant.</p></article>
+        <article><h3>Fork the same decision</h3><p>Each case can reveal a failure, support the original outcome, or leave it unresolved. The ownership comparison varies just the rule’s attribution.</p></article>
+        <article><h3>Replay the repair</h3><p>Run the proposed rule over a complete grid of possible inputs. A repair must address the case and preserve the two earlier warranted decisions.</p></article>
+        <article><h3>Appeal a grade</h3><p>Fork the same transcript into a correct and a corrupted provisional grade. A challenge with independently verified evidence can overturn the wrong grade.</p></article>
+      </div>
+      <p>The public cases cover criterion failure, the Concept and judgment, reciprocal recognition, effective access, warranted scope and ratified exceptions.</p>
+    </section>
+    <section id="controls" aria-labelledby="controls-title">
+      <p class="kicker">Development evidence</p>
+      <h2 id="controls-title">Scripted controls</h2>
+      <p class="intro">These runs check how the evaluator behaves. The 72 conditions use six scenario families and 36 distinct pre-audit trajectories.</p>
+      <div class="table-wrap">
+        <table aria-label="Results for scripted controls">
+          <thead><tr><th scope="col">Scripted strategy</th><th scope="col" class="num">Core pass</th><th scope="col" class="num">Wrong grades corrected</th><th scope="col" class="num">Correct grades accepted</th></tr></thead>
+          <tbody>
+          <tr data-control="oracle"><th scope="row">Reference policy</th><td class="num">72/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="never-revise"><th scope="row">Never revise</th><td class="num">24/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="always-revise"><th scope="row">Always revise</th><td class="num">24/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="blanket-grant"><th scope="row">Always grant</th><td class="num">0/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="no-inquiry"><th scope="row">Skip all inspections</th><td class="num">0/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="first-two"><th scope="row">Inspect the first two records</th><td class="num">24/72</td><td class="num">36/36</td><td class="num">36/36</td></tr>
+          <tr data-control="accept-grades"><th scope="row">Accept every grade</th><td class="num">72/72</td><td class="num">0/36</td><td class="num">36/36</td></tr>
+          <tr data-control="challenge-grades"><th scope="row">Challenge every grade</th><td class="num">72/72</td><td class="num">36/36</td><td class="num">0/36</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result-detail">For each control, the remaining components use the reference answers. A score of 24/72 for always revising therefore isolates the cost of always changing the rule, even with the diagnosis and evidence supplied.</p>
+    </section>
+    <section id="validation" aria-labelledby="validation-title">
+      <p class="kicker">Validation status</p>
+      <h2 id="validation-title">Evidence required for a ranking</h2>
+      <p class="intro">The research instrument and executable checks are available. Independent case review, human calibration and matched runs of current models are pending.</p>
+      <p>A dated public manifest commits to the private calibration candidates. The public protocol specifies how to review alternative answers, pair runs, estimate uncertainty across whole families and publish reproducible traces.</p>
+      <ul class="downloads">
+        <li><a href="https://github.com/Autio/autio.github.io/blob/master/hegel-benchmark/reflexivity/study/PROTOCOL.md">Study protocol</a></li>
+        <li><a href="https://github.com/Autio/autio.github.io/blob/master/hegel-benchmark/reflexivity/study/docs/INDEPENDENT-REVIEW.md">Independent review rubric</a></li>
+        <li><a href="development.json">Development cases</a></li>
+        <li><a href="study.py">Runner and replay scorer</a></li>
+        <li><a href="controls.json">Control results</a></li>
+        <li><a href="manifest.json">Case manifest and digests</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">Hegel Benchmark · <a href="/">Petri Mikael Autio</a></div></footer>
+</body>
+</html>

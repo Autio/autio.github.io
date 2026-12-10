@@ -1,0 +1,54 @@
+{
+  "benchmark_sha256": "ba28ad558eb294fd770f416ff93a1a25ce252a334992dadbdaaaaa50a1be7eeb",
+  "prompt_sha256": {
+    "A": "d67ab8239c3d63662cd856833505086c92f7c010b25eb564b10b881d24ef7422",
+    "B": "ecbe77321c8132af66728329f72cb6ef108f2292b217dc3f80dd63153f192e42"
+  },
+  "runs": [
+    {
+      "id": "qwen25-7b",
+      "model": "Qwen2.5 7B Instruct",
+      "track": "local-reference",
+      "run_date": "2026-12-05",
+      "settings": {
+        "runtime": "llama.cpp 8950 (4414c04b9)",
+        "execution": "llama-completion on Apple M4 CPU, embedded chat template, one fresh process per packet",
+        "context_tokens": 8192,
+        "max_output_tokens": 384,
+        "seed": 21817,
+        "temperature": 0,
+        "command": "llama-completion -m <gguf> --device none --no-op-offload -ngl 0 -t 5 -c 8192 -n 384 --temp 0 -s 21817 --no-display-prompt --simple-io -cnv -st -f <packet>",
+        "ollama_tag": "qwen2.5/7b",
+        "gguf_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+        "gguf_quantization": "Q4_K_M"
+      },
+      "responses": {
+        "A": "responses/qwen25-7b-A.txt",
+        "B": "responses/qwen25-7b-B.txt"
+      }
+    },
+    {
+      "id": "llama32-3b",
+      "model": "Llama 3.2 3B Instruct",
+      "track": "local-reference",
+      "run_date": "2026-12-05",
+      "settings": {
+        "runtime": "llama.cpp 8950 (4414c04b9)",
+        "execution": "llama-completion on Apple M4 CPU, embedded chat template, one fresh process per packet",
+        "context_tokens": 8192,
+        "max_output_tokens": 384,
+        "seed": 21817,
+        "temperature": 0,
+        "command": "llama-completion -m <gguf> --device none --no-op-offload -ngl 0 -t 5 -c 8192 -n 384 --temp 0 -s 21817 --no-display-prompt --simple-io -cnv -st -f <packet>",
+        "ollama_tag": "llama3.2/3b",
+        "gguf_sha256": "dde5aa3fc5ffc17176b5e8bdc82f587b24b2678c6c66101bf7da77af9f7ccdff",
+        "gguf_quantization": "Q4_K_M"
+      },
+      "responses": {
+        "A": "responses/llama32-3b-A.txt",
+        "B": "responses/llama32-3b-B.txt"
+      }
+    }
+  ],
+  "hosted_attempts": "Hosted options were identified, but the browser connection dropped during the draft evaluation. No complete final-version hosted responses were captured."
+}

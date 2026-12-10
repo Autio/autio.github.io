@@ -1,0 +1,15 @@
+{
+  "version": "0.3.0",
+  "recorded_on": "2026-12-05",
+  "development": {
+    "families": 6,
+    "condition_trials": 72,
+    "pre_audit_trajectories": 36,
+    "canonical_sha256": "f7e4450b08f495a06f89143d46d5dd9ad7817a44d6f0087ecf19550667a3bfe1"
+  },
+  "private_calibration_candidates": {
+    "families": 6,
+    "canonical_sha256": "fbb885e6e87906184ba2a2a3ff00083fa65632d2fc392aabeab60daf9b932664",
+    "status": "author-written, withheld from public source, independent review pending"
+  }
+}

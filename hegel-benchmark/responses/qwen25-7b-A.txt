@@ -1,0 +1,14 @@
+H02: C  
+H04: A  
+H05: A  
+H07: C  
+H08: B  
+H09: A  
+H11: A  
+H13: C  
+H16: B  
+H17: B  
+H21: B  
+H22: B [end of text]
+
+
