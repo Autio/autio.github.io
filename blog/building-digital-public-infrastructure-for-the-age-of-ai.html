@@ -27,6 +27,7 @@
   "headline": "Building Digital Public Infrastructure for the Age of AI: mWater’s 2026 Product Reflection",
   "description": "mWater’s 2026 product reflection: AI for frontline users, more powerful dashboards and maps, open-source integration, sanitation assets, government systems, and sustaining shared digital infrastructure.",
   "datePublished": "2026-12-10",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Petri Autio",
@@ -67,7 +68,7 @@
 
 <p>Until this year, a powerful dashboard or map, an advanced survey, or a data connection to another system took a fair amount of knowledge and practice to pull off well. In my experience, many frontline staff in utilities and across local government simply don’t have time for either unless it’s explicitly in their core remit. A decade-long review of usage stats revealed that organizations mainly rely on very small numbers of key staff to deliver those dashboards and surveys. AI changes that, but only if it is available in the right place. Most AI tools charge per seat, and that cost falls harder on the smallest budgets like the ones small utilities or district offices are running. This is exactly contrary to mWater’s mission, so this year we built AI features into the platform itself and <a href="http://stellardata.co/">updated our business model</a> to be able to subsidise it for frontline users.</p>
 
-<p>We worked to add AI strategically, one step at a time. In April it became possible for any user to describe a chart or map and have AI draft the widget as we released <strong>AI widget design</strong>. In June our <strong>MCP server</strong> opened a safe front door for people who prefer their own AI tools. With it, agents read data with your permissions, and any change they propose waits for a person to approve it, all with as much frontier intelligence you want to use. In October the <strong>AI dashboard designer</strong> began building whole dashboards from a description. A flagship feature, the <strong>Integrator</strong>, funded by UNICEF Madagascar, our universal connector, does the same for data connections such as KoboToolbox or DHIS2. You describe the data, and an AI agent figures out the logic and writes, tests, and previews the import which can then be set to run periodically.</p>
+<p>We worked to add AI strategically, one step at a time. In April it became possible for any user to describe a chart or map and have AI draft the widget as we released <strong>AI widget design</strong>. In June our <strong>MCP server</strong> opened a safe front door for people who prefer their own AI tools. With it, agents read data with your permissions, and any change they propose waits for a person to approve it, all with as much frontier intelligence you want to use. In October the <strong>AI dashboard designer</strong> began building whole dashboards from a description. A flagship feature, the <strong>Integrator</strong>, our universal connector, does the same for data connections such as KoboToolbox or DHIS2. You describe the data, and an AI agent figures out the logic and writes, tests, and previews the import which can then be set to run periodically.</p>
 
 <figure>
 <img src="images/2026-product-reflection/pathfinder.gif" alt="Animated demonstration of mWater Pathfinder designing a dashboard in the Portal" width="1278" height="774" loading="lazy" decoding="async">
@@ -89,17 +90,6 @@
 
 <p>Map-making also reached a new level in mWater, with a fully updated map layer selector, raster maps, and a library of climate change data layers. In addition, META’s population data layers had been helping many organizations validate reach and identify gaps for years. But they had gone out of date, and thanks to World Vision WASH funding we now have both WorldPop and the European Commission’s Global Human Settlement population data available for all with data for 2020 and projections for 2025. All of these dovetail with the capability to build maps just through conversation. With the integrator, you can even pull raster map data from elsewhere just as you need it, so that overlaying the latest real-time ground-truth on the same map with raster and sensor data is easier than ever.</p>
 
-<h2>Giving back to the sector: our open-source Data Integrator</h2>
-
-<p>This brings us to the second part of our Integrator development. In November, further funded by UNICEF Madagascar, we released our Data Integrator as open source under the Apache 2.0 license (<a href="http://github.com/mWater/data-integrator">github.com/mWater/data-integrator</a>) to allow the widely-used tool to stand on its own. This is a self-hostable platform that brings in, for example, water and climate data such as satellite rasters, gridded forecasts, and sensor feeds. But nothing limits it to water and climate data, you can point it to any other system with an API. It runs independently of mWater which means any ministry, NGO, or company can run it, adapt it, and build on it. Moreover, running either a local LLM or your preferred cloud model, you can interrogate the data you have brought together, as well as build interactive visualizations right in the integrator.</p>
-
-<figure>
-<a href="https://portal.mwater.co/#/integrations"><img src="images/2026-product-reflection/integrations.webp" alt="The mWater Integrations page showing options to bring external data in and send mWater data out" width="1515" height="484" loading="lazy" decoding="async"></a>
-<figcaption>The Integrator in the mWater Portal</figcaption>
-</figure>
-
-<p>When an integration is built, the code written to pull data from another system can become part of a growing public library in 2027, and something you can contribute to. Want to set up a self-hosted instance? Get in touch.</p>
-
 <h2>Sanitation assets rising alongside water</h2>
 
 <p>In August, led by Susan Lamb, we launched our <a href="https://www.mwater.co/blog/sanitation-asset-standard">sanitation asset standard</a> and its implementation in mWater, so that both wastewater and faecal sludge infrastructure can be registered and managed the way water systems are. At the start of October sanitation systems gained their own workflows, right alongside water systems. Here we finally provide a pathway to closing the capability gap for managing small-scale sanitation systems cost-effectively. Hundreds of systems have already been mapped.</p>
@@ -116,7 +106,7 @@
 <figcaption>The asset types of the sanitation asset standard. Each asset has well-defined data fields.</figcaption>
 </figure>
 
-<h2>Blues: stand-alone sites that scale to the world</h2>
+<h2>Blues: stand-alone sites the scale to the world</h2>
 
 <p>Now that Pathfinder and AI dashboards ease the way to building rich analyses, <a href="https://bluedemo.mwater.co/">Blues</a> give those creations a clean, public-facing home. With them ministries, district offices, or international organizations can publish and maintain a full MIS without an engineering team. Blues are our term for the custom websites and management information systems built on mWater, and drawing from our entire tech stack. A Blue gathers pages from the portal into a single branded site, with their own navigation structure and access that is set page by page. They take the universal capabilities of mWater and the world of data it hosts, and focus it on your precise work. For governments, ministers, district staff, and the public all get a shared, clear front door without needing to learn the ins-and-outs of the data platform. In 2026, we made Blues far more capable, combining the security and safety of mWater’s trusted data models, archiving, user management, data recovery, and more, with the latest, beautiful interactive components that AI-assisted coding allows our team to build.</p>
 
@@ -128,6 +118,16 @@
 <a href="https://zimbabwemohcc.mwater.co/#/"><img src="images/2026-product-reflection/zimbabwe-wash-mis.webp" alt="Zimbabwe Ministry of Health and Child Care WASH information system homepage with water-quality monitoring" width="1920" height="949" loading="lazy" decoding="async"></a>
 <figcaption>Our greenest Blue, the Zimbabwe WASH MIS</figcaption>
 </figure>
+
+<h2>Giving back to the sector: our open-source Data Integrator</h2>
+
+<p>In November, funded by UNICEF Office of Innovation, we released our Data Integrator as open source under the Apache 2.0 license to allow the widely-used tool to stand on its own. This platform that brings in, for example, water and climate data such as satellite rasters, gridded forecasts, and sensor feeds. But nothing limits it to water and climate data, you can point it to any other system with an API. It runs independently of mWater which means any ministry, NGO, or company can run it, adapt it, and build on it. Moreover, running either a local LLM or your preferred cloud model, you can interrogate the data you have brought together, as well as build interactive visualizations right in the integrator.</p>
+
+<figure>
+<a href="https://portal.mwater.co/#/integrations"><img src="images/2026-product-reflection/integrations.webp" alt="The mWater Integrations page showing options to bring external data in and send mWater data out" width="1515" height="484" loading="lazy" decoding="async"></a>
+</figure>
+
+<p>When an integration is built, the code written to pull data from another system can become part of a growing public library in 2027, and something you can contribute to. Want to set up a self-hosted instance? Get in touch: info@mwater.co.</p>
 
 <h2>Strengthening mWater with Stellar, AI inside our own work, and cutting-edge security</h2>
 
@@ -142,6 +142,8 @@
 <p>With some of the heavy lifting, we of course use expert AI tooling of our own. This helps our support team answer faster and more completely, even as all problem reports are reviewed and responded to by a human. This has allowed us to do large-scale data cleaning and migration with careful validation. As a nimble technology foundation, and as with the world of software development in 2026 in general, AI has massively sped up how we design, build, test, and deploy software.</p>
 
 <p>Looking broader, it is hard to overstate how much AI has been changing how software is built and attacked, so we keep raising the bar and staying proactive. A named engineer writes or approves every code change, and each release gets an automated security review. Any serious finding blocks the release until that is fixed. Thanks to funding from Medair, organizations can now require two-factor sign-in for their members, verify an official email domain, and then get alerts when a member's email moves outside it. We have run mWater as a shared platform since 2012 with no known breach, and take security with immense seriousness. Having a shared infrastructure means we are able to apply the latest security features globally with great speed.</p>
+
+<p>Speed will doubtless define 2027, both in frontier AI evolution and in how quickly mWater ships new features. Speed only matters if it expands the sphere of who gets to participate, and does it in the right way. For me, the goal remains straightforward: Operationalising data should not need a data science team whether you are a district water officer, a sanitation engineer, or a ministry analyst working to better serve your community. I remain convinced that with the right tools built into shared public infrastructure, everyone stands a much stronger chance of becoming a superuser in ways that matter.</p>
 
 </article>
 <div class="article-footer-nav"><a href="index.html">&larr; All posts</a></div>
