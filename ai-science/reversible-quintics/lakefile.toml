@@ -9,3 +9,24 @@ rev = "01071278ca1967fa0933a0a9ba58d9a193069f71"
 
 [[lean_lib]]
 name = "ReversibleQuintics"
+
+[[lean_lib]]
+name = "SquareReduction"
+
+[[lean_lib]]
+name = "Axis"
+
+[[lean_lib]]
+name = "Clock"
+
+[[lean_lib]]
+name = "Branches"
+
+[[lean_lib]]
+name = "LocalIsolation"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Witness"

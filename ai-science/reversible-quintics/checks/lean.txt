@@ -1,0 +1,22 @@
+Reversible quintics | Lean 4.35.0 | 23 December 2026
+Proof commit 1f4832acc48413b69c579381841147043892b3c1
+Upstream agerko1729/hilbert-16-quadratic 01071278ca1967fa0933a0a9ba58d9a193069f71
+https://github.com/Autio/reversible-quintics/actions/runs/51319683149/job/158539428444
+
+Commands
+lake update
+lake exe cache get
+lake build ReversibleQuintics
+lake env lean --trust=0 ReversibleQuintics.lean
+lake env leanchecker --fresh ReversibleQuintics
+
+Selected output
+Build completed successfully (4581 jobs).
+'ReversibleQuintics.axisAvoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.branchTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.sharp_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReversibleQuintics.sharp_square_bound : ReversibleQuintics.SharpSquareBound
+
+The job completed successfully, including the fresh replay.
+See SquareReduction.lean for SharpSquareBound and VERIFICATION.md for scope.

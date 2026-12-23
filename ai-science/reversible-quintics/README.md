@@ -30,9 +30,9 @@ For **twelve cycles**, try switching between `3` and `2+1` in the [atlas](https:
 
 With perpendicular axes, the equations reduce by parity to
 
-$$
+```math
 \dot x=yP(x^2,y^2),\qquad \dot y=xQ(x^2,y^2),\qquad \deg P,\deg Q\le2.
-$$
+```
 
 Squaring both coordinates gives the same quadratic flow in each quadrant, with a change of time. A periodic orbit crossing a reversing axis belongs to a family, so cannot contribute an isolated cycle. The [explicit example](NOTE.md#an-explicit-rational-quintic-with-sixteen-limit-cycles) uses a translated version of Gerko's rational field. This bound applies only to the stated symmetry class.
 
@@ -60,10 +60,10 @@ lean --trust=0 FiniteCases.lean
 
 **[Transfer.lean](https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean)** proves an exact counting identity. Write $a=(a_1,a_2)$ for the offset in the shifted square map and $V$ for any real planar quadratic field. Then
 
-$$
-\#\mathrm{cycles}(\mathrm{pull}_a V) =
-4\,\#\{C\in\mathrm{cycles}(V) : C\subset (a_1,\infty)\times(a_2,\infty)\}.
-$$
+```math
+\left|\mathrm{cycles}(\mathrm{pull}_a V)\right| =
+4\left|\left\{C\in\mathrm{cycles}(V) : C\subset (a_1,\infty)\times(a_2,\infty)\right\}\right|.
+```
 
 Here an isolated periodic orbit must have an open neighborhood meeting no other periodic orbit. The identity `exact_count` uses that strong definition and does not assume a bound on the number of quadratic cycles. The factor four comes from the four independent sign choices for the square roots. The upper bound and attainment in square coordinates follow from this identity and [Gerko’s quadratic claim](https://github.com/agerko1729/hilbert-16-quadratic/blob/01071278ca1967fa0933a0a9ba58d9a193069f71/FourCycles/Statement.lean).
 

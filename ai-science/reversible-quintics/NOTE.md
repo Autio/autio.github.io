@@ -7,9 +7,11 @@
 ## Statement
 
 Let $F$ be a real planar polynomial vector field of total degree at most five. A line is a **reversing axis** if its Euclidean reflection $R$ satisfies
-$$
+
+```math
 F(Rz)=-DR\,F(z).
-$$
+```
+
 Thus reflection takes a solution at time $t$ to a solution at time $-t$. Count distinct images of isolated nonconstant periodic solutions. A nest of size $j$ consists of $j$ nested cycles surrounding the same equilibrium. Separate nests in the table have disjoint outer disks.
 
 **Proposed theorem.** Suppose $F$ has at least two distinct reversing axes. If there is a limit cycle, there are exactly two reversing axes and they are perpendicular. The sharp upper bound is **16**. For perpendicular axes the following table is exhaustive, and every entry is attained. The four quadrants always have the same pattern.
@@ -45,22 +47,28 @@ In the remaining case let $m=3$ or $4$ be the number of these axes. Write $D=L A
 ### 3. Exact reduction to a quadratic field
 
 Take the perpendicular axes to be the coordinate axes. The two identities force the first component to be even in $x$ and odd in $y$, and the second to be odd in $x$ and even in $y$. Equivalently,
-$$
+
+```math
 \dot x=yP(x^2,y^2),\qquad \dot y=xQ(x^2,y^2),\qquad
 \deg P,\deg Q\le 2.
-$$
+```
+
 Every field of this form has the stated reversibilities. Write $V=(P,Q)$. In each open quadrant the map $S(x,y)=(x^2,y^2)$ is a diffeomorphism onto $U=(0,\infty)^2$ and
-$$
+
+```math
 \frac{d}{dt}S(x,y)=2xy\,V(S(x,y)).
-$$
+```
+
 The scalar has constant nonzero sign on each quadrant. Its absolute value is bounded away from zero on a compact periodic orbit there. It changes the period and may reverse orientation.
 
 For precision about isolation, choose a short transverse arc and a thin neighborhood of one circuit entirely inside the quadrant. The local first-return germs for corresponding orbits are conjugate, with inversion when $xy<0$. A periodic orbit is isolated exactly when its return fixed point is isolated. Indeed accumulation of fixed points gives nearby periodic orbits, and any nearby periodic orbit meeting a sufficiently short transverse arc meets it only once per primitive traversal. The latter follows since crossings have the same direction along the arc while successive intersections of an oriented Jordan curve with a transverse segment alternate direction. A flow box and continuous dependence take points near any part of the orbit to that arc. This also handles the strong isolation convention in Gerko's statement, where one excludes other periodic orbits even meeting an open neighborhood. Simply counting orbits contained in an open quadrant without checking isolation would leave a gap.
 
 Thus, writing $\mathcal C$ for the set of limit cycles,
-$$
+
+```math
 |\mathcal C(F)|=4\,|\{C\in\mathcal C(V): C\subset U\}|.
-$$
+```
+
 The correspondence respects interiors and nesting. Each bounded disk stays in its quadrant, and the same holds in $U$. The quadratic bound in [1] gives at most four per quadrant. At equality the two nest sizes are three and one. For the other rows, quadratic periodic disks each enclose one equilibrium, there are at most two occupied nests, and each has size at most three [1, Lemmas 2.1–2.2 and Theorem 1.1]. This proves exhaustiveness.
 
 **How the formal proof handles isolation.** The proof of [local isolation](https://github.com/Autio/reversible-quintics/blob/main/LocalIsolation.lean) works in any open set containing an isolated quadratic cycle. Consider a closed set that locally contains the trajectories through its points inside that open set. If this set passes sufficiently near the cycle it must hit a short transverse section. Take a nearest hit to the central fixed point. If one return lands closer, minimality fails. If the return lands farther away, monotonicity and continuity give a closer preimage, also a contradiction. Thus the closed set meets the cycle. Applied to the inverse image of a competing closed curve under the signed square root, this argument controls even curves leaving the quadrant. The [Lean proof](https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean) uses the return sections developed by Gerko [1].
@@ -76,18 +84,21 @@ Affine changes preserve degree. The witness has exact degree two since an affine
 ## An explicit rational quintic with sixteen limit cycles
 
 Use Gerko's perturbation of Shi's example in its stored coordinate order $(u,v)=(y_{\rm Shi},x_{\rm Shi})$. Define
-$$
-\nu=-10^{-336},\quad a=5-10^{-56},\quad b=25-9\cdot10^{-56}+8\cdot10^{-168}.
-$$
 
-$$
+```math
+\nu=-10^{-336},\quad a=5-10^{-56},\quad b=25-9\cdot10^{-56}+8\cdot10^{-168}.
+```
+
+```math
 P(u,v)=v(1+v-bu)-\nu u(u-1),\qquad Q(u,v)=u(u-1)+(\nu+au)v-10v^2.
-$$
+```
 
 Put $u=x^2-1$ and $v=y^2-20{,}000{,}001$. The witness is
-$$
+
+```math
 \dot x=yP(u,v),\qquad \dot y=xQ(u,v).
-$$
+```
+
 It is important to keep the powers of ten exact. Rounding them away changes the field.
 
 Here is why these particular offsets suffice. The upstream proof of [Shi.primary](https://github.com/agerko1729/hilbert-16-quadratic/blob/01071278ca1967fa0933a0a9ba58d9a193069f71/FourCycles/Shi.lean) uses three disjoint open barrier bands. In [StarAnnulus](https://github.com/agerko1729/hilbert-16-quadratic/blob/01071278ca1967fa0933a0a9ba58d9a193069f71/FourCycles/StarAnnulus.lean), `nest_in_annulus` places the corresponding curves at radius below $R=2/10^{14}$. The coordinate estimate `Data.axes` used in `annulus_compact` bounds each absolute coordinate by that radius. The time rescaling in [StarCycles](https://github.com/agerko1729/hilbert-16-quadratic/blob/01071278ca1967fa0933a0a9ba58d9a193069f71/FourCycles/StarCycles.lean) leaves the images unchanged.
@@ -99,15 +110,19 @@ These bounds come from the intermediate constructions. The upstream headline the
 ## One parameter gives every total
 
 Keep $P,Q$ and $v$ as above. Write $F_c$ for the quintic obtained with $u=x^2+c$. For every quadratic cycle $C$ of this fixed field let $m(C)$ be its minimum first coordinate. The minimum exists by compactness. All four curves clear the fixed horizontal boundary. The exact counting identity gives
-$$
+
+```math
 N(c)=4\,|\{C:m(C)>c\}|.
-$$
+```
+
 The strict inequality matters. A curve touching the boundary does not give an isolated cycle under the square construction.
 
-**The four thresholds are distinct.** Three cycles lie in the square $|u|,|v|<1/100$. At any leftmost point of a periodic trajectory, its first derivative in the horizontal direction vanishes. For leftmost points $(u,v)$ and $(u,w)$ at the same horizontal coordinate, subtraction gives
-$$
+**The four thresholds are distinct.** Three cycles lie in the square $|u|,|v|<1/100$. At any leftmost point of a periodic trajectory, its horizontal velocity vanishes. For leftmost points $(u,v)$ and $(u,w)$ at the same horizontal coordinate, subtraction gives
+
+```math
 0=P(u,v)-P(u,w)=(v-w)(1+v+w-bu).
-$$
+```
+
 Since $24<b\le25$, the second factor is strictly greater than $73/100$. Thus $v=w$. Uniqueness of solutions identifies the two orbits. The fourth cycle lies in $u\ge3/100$, so its minimum differs from the other three.
 
 It follows that, in increasing order of $c$, the count is $16,12,8,4,0$. Each total holds on a nondegenerate closed interval with rational endpoints by density of the rationals. For example $c=-1$ gives sixteen, and throughout $[1/100,2/100]$ the separate cycle alone qualifies, giving four. Each rational offset gives rational coefficients. The $y^5$ coefficient in the first component is one for every $c$.
