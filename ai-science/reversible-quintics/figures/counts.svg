@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">One parameter, five counts</title><desc id="description">The number of limit cycles is sixteen, twelve, eight, four, then zero. Each step includes its left endpoint. The positions of the four thresholds are schematic.</desc>
+<rect width="1200" height="630" fill="#0b2b3b"/>
+<text x="66" y="63" font-size="20" fill="#71e0c3" font-family="Arial" text-anchor="start" font-weight="bold">AI SCIENCE     /     PLANAR DYNAMICS</text>
+<text x="1134" y="63" font-size="20" fill="#b7d1d8" font-family="Arial" text-anchor="end" font-weight="bold">LEAN 4     /     RESEARCH DRAFT</text>
+<rect x="66" y="85.5" width="1068" height="1" fill="#42606c"/>
+<text x="62" y="168" font-size="75" fill="#f6fbfb" font-family="Georgia" text-anchor="start" font-weight="normal">One parameter, five counts</text>
+<text x="66" y="215" font-size="31" fill="#b7d1d8" font-family="Arial" text-anchor="start" font-weight="normal">Limit cycles in a family of reversible quintics</text>
+<rect x="70" y="312" width="212" height="6" fill="#71e0c3"/>
+<circle cx="282" cy="315" r="11" fill="#71e0c3"/>
+<circle cx="282" cy="315" r="7" fill="#0b2b3b"/>
+<text x="176" y="300" font-size="50" fill="#f6fbfb" font-family="Arial" text-anchor="middle" font-weight="bold">16</text>
+<rect x="281" y="328" width="2" height="4" fill="#83a7ae"/>
+<rect x="281" y="337" width="2" height="4" fill="#83a7ae"/>
+<rect x="281" y="346" width="2" height="4" fill="#83a7ae"/>
+<rect x="281" y="355" width="2" height="4" fill="#83a7ae"/>
+<rect x="282" y="363" width="212" height="6" fill="#71e0c3"/>
+<circle cx="494" cy="366" r="11" fill="#71e0c3"/>
+<circle cx="494" cy="366" r="7" fill="#0b2b3b"/>
+<circle cx="282" cy="366" r="11" fill="#ff9969"/>
+<text x="388" y="351" font-size="50" fill="#f6fbfb" font-family="Arial" text-anchor="middle" font-weight="bold">12</text>
+<rect x="493" y="379" width="2" height="4" fill="#83a7ae"/>
+<rect x="493" y="388" width="2" height="4" fill="#83a7ae"/>
+<rect x="493" y="397" width="2" height="4" fill="#83a7ae"/>
+<rect x="493" y="406" width="2" height="4" fill="#83a7ae"/>
+<rect x="494" y="414" width="212" height="6" fill="#71e0c3"/>
+<circle cx="706" cy="417" r="11" fill="#71e0c3"/>
+<circle cx="706" cy="417" r="7" fill="#0b2b3b"/>
+<circle cx="494" cy="417" r="11" fill="#ff9969"/>
+<text x="600" y="402" font-size="50" fill="#f6fbfb" font-family="Arial" text-anchor="middle" font-weight="bold">8</text>
+<rect x="705" y="430" width="2" height="4" fill="#83a7ae"/>
+<rect x="705" y="439" width="2" height="4" fill="#83a7ae"/>
+<rect x="705" y="448" width="2" height="4" fill="#83a7ae"/>
+<rect x="705" y="457" width="2" height="4" fill="#83a7ae"/>
+<rect x="706" y="465" width="212" height="6" fill="#71e0c3"/>
+<circle cx="918" cy="468" r="11" fill="#71e0c3"/>
+<circle cx="918" cy="468" r="7" fill="#0b2b3b"/>
+<circle cx="706" cy="468" r="11" fill="#ff9969"/>
+<text x="812" y="453" font-size="50" fill="#f6fbfb" font-family="Arial" text-anchor="middle" font-weight="bold">4</text>
+<rect x="917" y="481" width="2" height="4" fill="#83a7ae"/>
+<rect x="917" y="490" width="2" height="4" fill="#83a7ae"/>
+<rect x="917" y="499" width="2" height="4" fill="#83a7ae"/>
+<rect x="917" y="508" width="2" height="4" fill="#83a7ae"/>
+<rect x="918" y="516" width="212" height="6" fill="#71e0c3"/>
+<circle cx="918" cy="519" r="11" fill="#ff9969"/>
+<text x="1024" y="504" font-size="50" fill="#f6fbfb" font-family="Arial" text-anchor="middle" font-weight="bold">0</text>
+<rect x="68" y="558" width="1062" height="2" fill="#b7d1d8"/>
+<polygon points="1114,548 1130,558 1130,560 1114,550" fill="#b7d1d8"/>
+<polygon points="1114,568 1130,558 1130,560 1114,570" fill="#b7d1d8"/>
+<text x="68" y="598" font-size="22" fill="#b7d1d8" font-family="Arial" text-anchor="start" font-weight="normal">Schematic transition positions</text>
+<text x="1130" y="598" font-size="22" fill="#f6fbfb" font-family="Arial" text-anchor="end" font-weight="normal">Increasing offset</text>
+</svg>

@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How four limit cycles become sixteen · AI Science</title>
 <meta name="description" content="Move a single line and see why a family of quintic equations can have 16, 12, 8, 4 or 0 isolated cycles. Includes a Lean proof and seven proposed patterns.">
-<meta property="og:title" content="How four limit cycles become sixteen">
-<meta property="og:description" content="One parameter gives five exact counts. Explore the proof and move the cut to see which cycles survive.">
+<meta property="og:title" content="One parameter, five exact limit-cycle counts">
+<meta property="og:description" content="Why do the cycles disappear four at a time? Move the cut, inspect the Lean proof and help trace earlier results for this family of reversible quintics.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://autio.github.io/ai-science/reversible-quintics/">
+<meta property="og:image" content="https://autio.github.io/ai-science/reversible-quintics/figures/counts.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="As the offset increases, the number of limit cycles falls from 16 to 12, 8, 4 and 0. At each threshold the lower count applies. Positions are schematic.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://autio.github.io/ai-science/reversible-quintics/figures/counts.png">
+<meta name="twitter:image:alt" content="As the offset increases, the number of limit cycles falls from 16 to 12, 8, 4 and 0. At each threshold the lower count applies. Positions are schematic.">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#122f43;background:#fff;font:17px/1.6 system-ui,-apple-system,sans-serif}
 main,header,footer{width:min(1110px,91%);margin:auto}header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:24px 0;border-bottom:1px solid #c8d8dd;font-size:.9rem}
@@ -55,7 +63,7 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <p class="lede">A limit cycle is a closed trajectory that sits apart from all other closed trajectories. What happens when reflecting the plane across either of two lines makes time run backwards?</p>
 <p>In a family of quintic equations with this symmetry, sixteen is the exact maximum. Changing one number in one example gives every possible total. <a href="#cut">Move the cut</a> to see why.</p>
 <div class="links"><a class="pdf" href="paper.pdf">Read the paper <small style="color:white">· PDF</small></a><a href="https://github.com/Autio/reversible-quintics">Source and checks</a></div>
-<p class="small">Lean verifies the counts for the square construction. The wider classification and the seven arrangements are research proposals. Independent review and priority remain open.</p>
+<p class="small">Lean verifies the counts for the square construction. The wider classification and the seven arrangements are research proposals. <a href="https://github.com/Autio/reversible-quintics/issues/1">We welcome earlier references and independent checks.</a></p>
 </div>
 <figure aria-labelledby="visual">
 <div class="result" aria-live="polite"><span id="total">16 cycles</span><span id="sector">3 + 1 per quadrant</span></div>
@@ -99,7 +107,11 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <figcaption><span class="key"></span>Counted &nbsp; <span class="key inactive"></span>Excluded &nbsp; · &nbsp; Schematic positions. The tick marks show the four left edges. The proof does not compute the exact positions.</figcaption>
 </figure>
 <p>The equation uses <i>u</i> = <i>x</i>² + <i>c</i>. Increasing <i>c</i> moves the cut to the right. At <i>c</i> = −1 the quintic has sixteen cycles. From 0.01 through 0.02 it has four. Each of the five totals holds over an interval with distinct rational endpoints.</p>
-<p>The essential step is proving that no two loops have the same left edge. <a href="paper.pdf#page=5">Page 5 shows the argument</a> using just one subtraction and uniqueness of solutions. <a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Inspect the Lean proof</a>.</p>
+<p>The essential step is proving that no two loops have the same left edge. <a href="paper.pdf#page=5">Page 5 shows the argument</a> using just one subtraction and uniqueness of solutions. <a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Inspect the Lean proof</a> or <a href="https://github.com/Autio/reversible-quintics/actions/runs/51336394634">check the release run</a>.</p>
+<figure style="background:none;padding:0;border:0">
+<a href="figures/counts.png"><img src="figures/counts.png" alt="As the offset increases, the number of limit cycles falls from 16 to 12, 8, 4 and 0. At each threshold the lower count applies. Positions are schematic." width="1200" height="630" style="display:block;width:100%;height:auto" loading="lazy"></a>
+<figcaption>The open circle gives the count just before contact. The orange dot gives the count at contact. Only the order of the four transitions is shown. <a href="figures/counts.png" download>Download the chart</a> · <a href="figures/counts.svg">Vector version</a></figcaption>
+</figure>
 </div></section>
 <section class="story"><h2>Why the count stops there</h2><div>
 <p>A reflected trajectory retraces the dynamics in reverse time. When a periodic orbit crosses a reversing axis, starting a little farther along the axis produces another closed orbit. That rules out isolation. The remaining candidates must stay in a single quadrant.</p>
@@ -107,6 +119,11 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <div class="eq"><span>dx/dt = yP(x², y²)</span> <span>dy/dt = xQ(x², y²)</span></div>
 <p>Square both coordinates. Each quadrant now follows the same quadratic equation up to a change in speed and possibly direction. <a href="https://hexagonmath.org/2612.01431v1">Alex Gerko’s quadratic theorem</a> gives at most four isolated cycles. If there are four, three surround one equilibrium and one surrounds another.</p>
 <p>The four-copy construction is classical. Our draft also explains why other angles preclude limit cycles, why the correspondence preserves isolation and how one quadratic example produces all seven arrangements. The restriction to fields with two reversing reflections is essential.</p>
+</div></section>
+<section class="story" id="review"><h2>Has this been proved before?</h2><div>
+<p>The idea of making four copies goes back to Christopher and Lloyd in 1995. <a href="https://doi.org/10.1216/rmjm/1022009285">Kooij and Zegeling, §8</a> describe the same square substitution. Our question is more specific. Can one fixed example produce every possible count as a single offset changes, including the instant a loop touches the cut?</p>
+<p>The Lean proof answers yes for this family. We have yet to find an earlier statement of that precise result. If you know one, a page number or theorem would help us credit it.</p>
+<div class="links"><a class="pdf" href="https://github.com/Autio/reversible-quintics/issues/1">Join the review on GitHub</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautio.github.io%2Fai-science%2Freversible-quintics%2F%23cut" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </div></section>
 <section class="story"><h2>Check the argument</h2><div>
 <p>The <a href="paper.pdf#page=4">rational example</a> involves a coefficient as small as 10<sup>−336</sup>. The <a href="checks/coefficients.json">expanded coefficients</a> preserve every digit. The scripts check the identities, the prescribed coordinate margins and the finite list of cases.</p>
