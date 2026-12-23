@@ -1,0 +1,24 @@
+Reversible quintics | Lean 4.35.0 | 23 December 2026
+Proof commit cc76f37d3cc2b018aab72a3b1764397604168cea
+Upstream agerko1729/hilbert-16-quadratic 01071278ca1967fa0933a0a9ba58d9a193069f71
+https://github.com/Autio/reversible-quintics/actions/runs/51334989410/job/158591496795
+
+Commands
+lake update
+lake exe cache get
+lake build +Solution
+lake build ReversibleQuintics
+lake env lean --trust=0 Witness.lean
+
+Selected output
+'ReversibleQuintics.example16_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.shi_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.example16_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.left_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.shi_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.shi_four_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.shi_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleQuintics.square_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The job checked these declarations against the pinned quadratic proof.
+The earlier fresh replay of the square bound is recorded in checks/lean.txt.
