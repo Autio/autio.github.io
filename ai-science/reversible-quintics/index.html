@@ -64,7 +64,7 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <p>Try <strong>3</strong> and then <strong>2+1</strong>. Both pictures have twelve paths. In the first picture three loops go around the same point in each quadrant. In the second, one loop sits off to the side.</p>
 <p>There’s a way to get from sixteen cycles to twelve by changing just one number. <a href="#cut">Here’s how it works.</a></p>
 <div class="links"><a class="pdf" href="paper.pdf">Read the paper <small style="color:white">· PDF</small></a><a href="https://github.com/Autio/reversible-quintics">Lean proof on GitHub</a></div>
-<p class="small">The counts have been checked in Lean for the family described below. The full list of arrangements is a proposal. <a href="#review">Earlier work and open questions</a></p>
+<p class="small">Lean checks all seven groupings for this construction. <a href="#paired">Compare the two ways to get twelve.</a> <a href="#review">Earlier work and open questions</a></p>
 </div>
 <figure aria-labelledby="visual">
 <div class="result" aria-live="polite"><span id="total">16 cycles</span><span id="sector">3 + 1 per quadrant</span></div>
@@ -116,6 +116,44 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <figcaption>Read the open circle just before the line touches a loop and the orange dot at the instant it touches. We haven’t calculated the distances between the four steps. <a href="figures/counts.png" download>Download the chart</a> · <a href="figures/counts.svg">Vector version</a></figcaption>
 </figure>
 </div></section>
+<section class="story" id="paired" aria-labelledby="paired-title">
+<h2 id="paired-title">Two ways to get twelve</h2>
+<div>
+<p>Keep two small loops and look at the right picture. Then move the slider to three and look at the left. Both give twelve cycles across the plane. What changed is which equilibrium they go around.</p>
+<figure>
+<label for="howmany" class="result">Small loops kept in each quadrant <output id="howvalue" for="howmany">2</output></label>
+<input id="howmany" type="range" min="0" max="3" step="1" value="2" style="width:100%;accent-color:#00736d" aria-describedby="pairNote">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:10px 0">
+<div style="min-width:0;background:white;padding:10px 2px"><div class="small">At t</div><svg viewBox="0 0 220 140" role="img" aria-labelledby="pairTitle0">
+<title id="pairTitle0">Two nested loops</title>
+<g fill="none" stroke="#00736d" stroke-width="3">
+<circle id="pairRing00" cx="76" cy="70" r="18"/>
+<circle id="pairRing01" cx="76" cy="70" r="38"/>
+<circle id="pairRing02" cx="76" cy="70" r="58" visibility="hidden"/>
+
+</g>
+<circle cx="76" cy="70" r="3" fill="#15344b" id="pairDot0"/>
+
+</svg><strong id="pairTotal0" aria-live="polite">8 cycles</strong></div>
+<div style="min-width:0;background:white;padding:10px 2px"><div class="small">At −M − t</div><svg viewBox="0 0 220 140" role="img" aria-labelledby="pairTitle1">
+<title id="pairTitle1">A pair and a separate loop</title>
+<g fill="none" stroke="#00736d" stroke-width="3">
+<circle id="pairRing10" cx="76" cy="70" r="18"/>
+<circle id="pairRing11" cx="76" cy="70" r="38"/>
+<circle id="pairRing12" cx="76" cy="70" r="58" visibility="hidden"/>
+<circle cx="181" cy="70" r="26" stroke="#b84222"/>
+</g>
+<circle cx="76" cy="70" r="3" fill="#15344b" id="pairDot1"/>
+<circle cx="181" cy="70" r="3" fill="#15344b"/>
+</svg><strong id="pairTotal1" aria-live="polite">12 cycles</strong></div>
+</div>
+<figcaption id="pairNote">Each drawing shows a single quadrant. The totals count all four. The slider picks a group of loops, so its ticks don’t stand for measured parameter values.</figcaption>
+</figure>
+<p>The trick is to move the horizontal line as well. Choose <i>M</i> = 20,000,002. In place of the two fixed offsets use</p>
+<div class="eq"><span>c(t) = t(M + t)</span><span>d(t) = t − 1/200,000</span></div>
+<p>Replace <i>t</i> by −<i>M</i> − <i>t</i>. The two factors in the product trade places and both change sign, so the vertical line stays put. For the intervals in the proof, the horizontal line moves just where we need it. The separate loop reappears while the same small loops survive.</p>
+<p>There’s a pair you can write down exactly. At <i>t</i> = −1/10,000,000 there are twelve cycles, three around the same point in each quadrant. Its companion adds the separate loop and gives sixteen. <a href="paper.pdf#page=6">Read page 6</a> or see <a href="https://github.com/Autio/reversible-quintics/blob/main/Nests.lean">the Lean proof</a>.</p>
+</div></section>
 <section class="story"><h2>Where do the copies come from?</h2><div>
 <p>Pick a point on one of the loops. To get back to the quintic system we have to take two square roots. We can choose the sign of each independently. Following the loop with those same signs gives a closed path in one quadrant. There are four choices.</p>
 <p>At the cut, a square root becomes zero and the path reaches a mirror axis. Reflection across that axis reverses time. If a closed orbit crosses the axis, we can start a little farther along it and get another closed orbit. That rules out isolation.</p>
@@ -125,18 +163,18 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 </div></section>
 <section class="story" id="review"><h2>Has anyone seen this calculation before?</h2><div>
 <p>Christopher and Lloyd used the four-copy construction in 1995. <a href="https://doi.org/10.1216/rmjm/1022009285">Section 8 of Kooij and Zegeling’s paper</a> is a good place to see how it works.</p>
-<p>We’re looking for an earlier paper that follows the count as the line moves through all four loops, including the instant of contact. If you remember one, a page number would help.</p>
+<p>We’re looking for earlier work that obtains all seven groupings from one quadratic example by varying a single parameter. If you remember one, a page number would help.</p>
 <div class="links"><a class="pdf" href="https://github.com/Autio/reversible-quintics/issues/1">Suggest a reference</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautio.github.io%2Fai-science%2Freversible-quintics%2F%23cut" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </div></section>
 <section class="story"><h2>What did Lean check?</h2><div>
 <p>One number in <a href="paper.pdf#page=4">the example</a> is −10<sup>−336</sup>. If you want to check the arithmetic, use the <a href="checks/coefficients.json">exact fractions</a>. It’s easy to turn that number into zero by rounding.</p>
 <p>Lean checked <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319125130">which loops count</a>, <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319683149">why sixteen is the maximum for this construction</a> and <a href="https://github.com/Autio/reversible-quintics/actions/runs/51336394634">why the four changes happen separately</a>.</p>
-<p>Two arguments in the paper still need a formal proof. Why must the mirror axes meet at right angles if there’s a limit cycle? And can we obtain all seven arrangements shown above?</p>
+<p>The <a href="https://github.com/Autio/reversible-quintics/actions/runs/51348545685">new check</a> groups the curves by the equilibrium they enclose. All seven groupings occur along the same path of offsets. Two steps are still on paper for the broader claim. We need to show that arbitrary mirror axes must meet at right angles when a limit cycle exists, and then derive the polynomial form from the symmetry.</p>
 <p class="small">Petri Mikael Autio directed this project. OpenAI Codex developed the argument and prepared the text and Lean files, using <a href="https://github.com/Autio/reversible-quintics/blob/main/THIRD_PARTY.md">parts of Gerko’s proof</a>.</p>
 <div class="links"><a href="https://github.com/Autio/reversible-quintics/blob/main/VERIFICATION.md">Verification guide</a><a href="https://github.com/Autio/reversible-quintics/blob/main/FiniteCases.lean">Lean arithmetic</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean">Count proof</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Rational example</a><a href="https://github.com/Autio/reversible-quintics/issues/new">Send a correction</a></div>
 </div></section>
 </main>
-<footer><span>AI Science Experiments · Draft 0.2</span><a href="https://github.com/Autio/reversible-quintics/blob/main/LICENSE">MIT + NO CLAUDE License</a><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
+<footer><span>AI Science Experiments · Draft 0.3</span><a href="https://github.com/Autio/reversible-quintics/blob/main/LICENSE">MIT + NO CLAUDE License</a><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
 <script>
 const buttons = [...document.querySelectorAll('button')];
 const explanations = [
@@ -200,6 +238,21 @@ function moveCut(){
 }
 wall.addEventListener('input',moveCut);
 moveCut();
+const kept=document.getElementById('howmany');
+function showPair(){
+  const n=Number(kept.value);
+  document.getElementById('howvalue').textContent=String(n);
+  for(let i=0;i<2;i++){
+    for(let j=0;j<3;j++){
+      document.getElementById('pairRing'+i+j).setAttribute('visibility',j<n?'visible':'hidden');
+    }
+    document.getElementById('pairDot'+i).setAttribute('visibility',n?'visible':'hidden');
+    document.getElementById('pairTitle'+i).textContent=n+' loops around the first equilibrium'+(i?' and one separate loop.':'.');
+    document.getElementById('pairTotal'+i).textContent=(4*(n+i))+' cycles';
+  }
+}
+kept.addEventListener('input',showPair);
+showPair();
 </script>
 </body>
 </html>
