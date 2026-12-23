@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please describe this work as a research draft with a partial Lean formalization."
+title: "Sixteen limit cycles and seven nesting patterns for quintics with two reversing reflections"
+type: software
+authors:
+  - name: "AI Science Experiments"
+version: "0.1.0"
+date-released: 2026-12-23
+keywords:
+  - planar polynomial vector fields
+  - limit cycles
+  - reversibility
+  - Lean

@@ -1,0 +1,4 @@
+PASS  12 independent coefficients, 2 reflections, pushforward and divergence
+PASS  upstream tuples, exact degree (5,5), two enclosure margins, coefficient file
+PASS  7 patterns, 5 totals, all 7 schematic ring counts
+Scope: exact algebra and finite cases only. The ODE and geometric arguments require review.

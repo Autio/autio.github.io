@@ -1,0 +1,11 @@
+name = "reversibleQuintics"
+version = "0.1.0"
+defaultTargets = ["ReversibleQuintics"]
+
+[[require]]
+name = "fourCycles"
+git = "https://github.com/agerko1729/hilbert-16-quadratic"
+rev = "01071278ca1967fa0933a0a9ba58d9a193069f71"
+
+[[lean_lib]]
+name = "ReversibleQuintics"
