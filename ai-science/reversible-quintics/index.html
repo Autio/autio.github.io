@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How four limit cycles become sixteen · AI Science</title>
-<meta name="description" content="Move a single line and see why a family of quintic equations can have 16, 12, 8, 4 or 0 isolated cycles. Includes a Lean proof and seven proposed patterns.">
-<meta property="og:title" content="One parameter, five exact limit-cycle counts">
-<meta property="og:description" content="Why do the cycles disappear four at a time? Move the cut, inspect the Lean proof and help trace earlier results for this family of reversible quintics.">
+<title>Why do four cycles disappear together? · AI Science</title>
+<meta name="description" content="A quintic system starts with sixteen limit cycles. As the line moves, can the count jump straight to eight?">
+<meta property="og:title" content="Why does the count fall from sixteen to twelve?">
+<meta property="og:description" content="Each loop has four copies. The interesting question is whether two loops can disappear together. A short calculation settles it for this family of quintics.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://autio.github.io/ai-science/reversible-quintics/">
 <meta property="og:image" content="https://autio.github.io/ai-science/reversible-quintics/figures/counts.png">
@@ -59,11 +59,12 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <section class="hero">
 <div>
 <div class="kicker">Planar dynamics</div>
-<h1>How four limit cycles become sixteen</h1>
-<p class="lede">A limit cycle is a closed trajectory that sits apart from all other closed trajectories. What happens when reflecting the plane across either of two lines makes time run backwards?</p>
-<p>In a family of quintic equations with this symmetry, sixteen is the exact maximum. Changing one number in one example gives every possible total. <a href="#cut">Move the cut</a> to see why.</p>
-<div class="links"><a class="pdf" href="paper.pdf">Read the paper <small style="color:white">· PDF</small></a><a href="https://github.com/Autio/reversible-quintics">Source and checks</a></div>
-<p class="small">Lean verifies the counts for the square construction. The wider classification and the seven arrangements are research proposals. <a href="https://github.com/Autio/reversible-quintics/issues/1">We welcome earlier references and independent checks.</a></p>
+<h1>Why do four cycles disappear together?</h1>
+<p class="lede">Start with the <strong>3+1</strong> picture. It has sixteen closed paths. Follow any one of them and you end up where you started. Each path is isolated, which means you can draw a thin strip around it that no other closed path of the system enters. Mathematicians call such a path a limit cycle.</p>
+<p>Try <strong>3</strong> and then <strong>2+1</strong>. Both pictures have twelve paths. In the first picture three loops go around the same point in each quadrant. In the second, one loop sits off to the side.</p>
+<p>There’s a way to get from sixteen cycles to twelve by changing just one number. <a href="#cut">Here’s how it works.</a></p>
+<div class="links"><a class="pdf" href="paper.pdf">Read the paper <small style="color:white">· PDF</small></a><a href="https://github.com/Autio/reversible-quintics">Lean proof on GitHub</a></div>
+<p class="small">The counts have been checked in Lean for the family described below. The full list of arrangements is a proposal. <a href="#review">Earlier work and open questions</a></p>
 </div>
 <figure aria-labelledby="visual">
 <div class="result" aria-live="polite"><span id="total">16 cycles</span><span id="sector">3 + 1 per quadrant</span></div>
@@ -77,14 +78,15 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <button aria-pressed="false">0</button><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">1+1</button><button aria-pressed="false">3</button><button aria-pressed="false">2+1</button><button aria-pressed="true">3+1</button>
 </div>
 <p id="caption" aria-live="polite"></p>
-<figcaption>Dashed lines mark the reversing axes. Circles show nesting only. Their sizes and shapes are schematic.</figcaption>
+<figcaption>The dashed lines are mirror axes. The circles show which loops lie inside others. The actual orbits can have quite different shapes.</figcaption>
 <noscript><img src="figures/atlas.svg" style="width:100%" alt="Seven patterns from empty to three nested rings beside a fourth, repeated four times"></noscript>
 </figure>
 </section>
 <section class="story" id="cut" aria-labelledby="cut-title">
-<h2 id="cut-title">One parameter, five totals</h2>
+<h2 id="cut-title">Could we skip twelve?</h2>
 <div>
-<p>Keep the quadratic field fixed. Move a vertical line across its four cycles. A loop counts only when it lies <strong>entirely to the right</strong> of the line. The instant the line touches its left edge, all four copies disappear from the count.</p>
+<p>Here are the four loops of a simpler, quadratic system. Slide the red line all the way to the left, then bring it slowly back to the right. Each loop <strong>entirely to the right of the line</strong> gives us four copies in the quintic system, one in each quadrant.</p>
+<p>Watch the outer loop. The moment the line touches it, all four copies drop out of the count. The two loops inside it still count.</p>
 <figure>
 <div class="result"><label for="wall">Position of the cut</label><output id="product" for="wall" aria-live="polite">3 × 4 = 12 cycles</output></div>
 <svg viewBox="0 0 480 224" role="img" aria-labelledby="cut-description">
@@ -104,34 +106,37 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <input type="range" min="0" max="480" step="1" value="72" id="wall" aria-describedby="hint">
 <div class="scale"><span>All four qualify</span><span>None qualify</span></div>
 <p class="readout" id="hint">Drag the line with the slider. Arrow keys move it one step.</p>
-<figcaption><span class="key"></span>Counted &nbsp; <span class="key inactive"></span>Excluded &nbsp; · &nbsp; Schematic positions. The tick marks show the four left edges. The proof does not compute the exact positions.</figcaption>
+<figcaption><span class="key"></span>Counted &nbsp; <span class="key inactive"></span>Excluded &nbsp; · &nbsp; The ticks mark the left edges of the loops. Use the arrow keys to move one step at a time. The drawing is not to scale.</figcaption>
 </figure>
-<p>The equation uses <i>u</i> = <i>x</i>² + <i>c</i>. Increasing <i>c</i> moves the cut to the right. At <i>c</i> = −1 the quintic has sixteen cycles. From 0.01 through 0.02 it has four. Each of the five totals holds over an interval with distinct rational endpoints.</p>
-<p>The essential step is proving that no two loops have the same left edge. <a href="paper.pdf#page=5">Page 5 shows the argument</a> using just one subtraction and uniqueness of solutions. <a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Inspect the Lean proof</a> or <a href="https://github.com/Autio/reversible-quintics/actions/runs/51336394634">check the release run</a>.</p>
+<p>For the count to jump straight to eight, two loops would have to touch the line for the first time together. Could the drawing be hiding a coincidence?</p>
+<p>At the leftmost point of a loop its horizontal speed is zero. In the small region containing the three nested loops, the equation allows at most one point at any given horizontal position with zero horizontal speed. Two loops sharing a left edge would have to meet at that point. Distinct trajectories can’t do that. The fourth loop lies well to the right.</p>
+<p>That’s the calculation on <a href="paper.pdf#page=5">page 5</a>. In the formula <i>u</i> = <i>x</i>² + <i>c</i>, the line is at <i>u</i> = <i>c</i>. At <i>c</i> = −1 there are sixteen cycles. From 0.01 through 0.02 there are four. Each count lasts for an interval with distinct rational endpoints.</p>
 <figure style="background:none;padding:0;border:0">
 <a href="figures/counts.png"><img src="figures/counts.png" alt="As the offset increases, the number of limit cycles falls from 16 to 12, 8, 4 and 0. At each threshold the lower count applies. Positions are schematic." width="1200" height="630" style="display:block;width:100%;height:auto" loading="lazy"></a>
-<figcaption>The open circle gives the count just before contact. The orange dot gives the count at contact. Only the order of the four transitions is shown. <a href="figures/counts.png" download>Download the chart</a> · <a href="figures/counts.svg">Vector version</a></figcaption>
+<figcaption>Read the open circle just before the line touches a loop and the orange dot at the instant it touches. We haven’t calculated the distances between the four steps. <a href="figures/counts.png" download>Download the chart</a> · <a href="figures/counts.svg">Vector version</a></figcaption>
 </figure>
 </div></section>
-<section class="story"><h2>Why the count stops there</h2><div>
-<p>A reflected trajectory retraces the dynamics in reverse time. When a periodic orbit crosses a reversing axis, starting a little farther along the axis produces another closed orbit. That rules out isolation. The remaining candidates must stay in a single quadrant.</p>
-<p>For perpendicular axes the symmetry forces the field into a simple form, where <i>P</i> and <i>Q</i> are quadratic or lower.</p>
+<section class="story"><h2>Where do the copies come from?</h2><div>
+<p>Pick a point on one of the loops. To get back to the quintic system we have to take two square roots. We can choose the sign of each independently. Following the loop with those same signs gives a closed path in one quadrant. There are four choices.</p>
+<p>At the cut, a square root becomes zero and the path reaches a mirror axis. Reflection across that axis reverses time. If a closed orbit crosses the axis, we can start a little farther along it and get another closed orbit. That rules out isolation.</p>
+<p>For readers who want the equations, let <i>P</i> and <i>Q</i> be polynomials of degree at most two. With the offsets absorbed into these polynomials, the system is</p>
 <div class="eq"><span>dx/dt = yP(x², y²)</span> <span>dy/dt = xQ(x², y²)</span></div>
-<p>Square both coordinates. Each quadrant now follows the same quadratic equation up to a change in speed and possibly direction. <a href="https://hexagonmath.org/2612.01431v1">Alex Gerko’s quadratic theorem</a> gives at most four isolated cycles. If there are four, three surround one equilibrium and one surrounds another.</p>
-<p>The four-copy construction is classical. Our draft also explains why other angles preclude limit cycles, why the correspondence preserves isolation and how one quadratic example produces all seven arrangements. The restriction to fields with two reversing reflections is essential.</p>
+<p>Squaring both coordinates gives the same quadratic system in each quadrant up to a change of speed and possibly direction. <a href="https://hexagonmath.org/2612.01431v1">Alex Gerko proved</a> that a quadratic system has at most four limit cycles. Four quadrants therefore give at most sixteen. Our example reaches that bound.</p>
 </div></section>
-<section class="story" id="review"><h2>Has this been proved before?</h2><div>
-<p>The idea of making four copies goes back to Christopher and Lloyd in 1995. <a href="https://doi.org/10.1216/rmjm/1022009285">Kooij and Zegeling, §8</a> describe the same square substitution. Our question is more specific. Can one fixed example produce every possible count as a single offset changes, including the instant a loop touches the cut?</p>
-<p>The Lean proof answers yes for this family. We have yet to find an earlier statement of that precise result. If you know one, a page number or theorem would help us credit it.</p>
-<div class="links"><a class="pdf" href="https://github.com/Autio/reversible-quintics/issues/1">Join the review on GitHub</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautio.github.io%2Fai-science%2Freversible-quintics%2F%23cut" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
+<section class="story" id="review"><h2>Has anyone seen this calculation before?</h2><div>
+<p>Christopher and Lloyd used the four-copy construction in 1995. <a href="https://doi.org/10.1216/rmjm/1022009285">Section 8 of Kooij and Zegeling’s paper</a> is a good place to see how it works.</p>
+<p>We’re looking for an earlier paper that follows the count as the line moves through all four loops, including the instant of contact. If you remember one, a page number would help.</p>
+<div class="links"><a class="pdf" href="https://github.com/Autio/reversible-quintics/issues/1">Suggest a reference</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautio.github.io%2Fai-science%2Freversible-quintics%2F%23cut" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </div></section>
-<section class="story"><h2>Check the argument</h2><div>
-<p>The <a href="paper.pdf#page=4">rational example</a> involves a coefficient as small as 10<sup>−336</sup>. The <a href="checks/coefficients.json">expanded coefficients</a> preserve every digit. The scripts check the identities, the prescribed coordinate margins and the finite list of cases.</p>
-<p><a href="https://github.com/Autio/reversible-quintics/actions/runs/51319125130">Lean checked the exact count</a> for every quadratic field under this square construction. It proves that isolated cycles avoid the axes and that the fold preserves isolation both ways. <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319683149">The full Lean replay</a> combines this count with Gerko’s quadratic theorem to establish that sixteen is attainable and seventeen is impossible in this family. The angle argument and the geometric construction of the seven patterns still need formal verification.</p>
-<div class="links"><a href="https://github.com/Autio/reversible-quintics/blob/main/VERIFICATION.md">Proof obligations</a><a href="https://github.com/Autio/reversible-quintics/blob/main/FiniteCases.lean">Lean arithmetic</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean">Count proof</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Rational example</a><a href="https://github.com/Autio/reversible-quintics/issues/new">Send a correction</a></div>
+<section class="story"><h2>What did Lean check?</h2><div>
+<p>One number in <a href="paper.pdf#page=4">the example</a> is −10<sup>−336</sup>. If you want to check the arithmetic, use the <a href="checks/coefficients.json">exact fractions</a>. It’s easy to turn that number into zero by rounding.</p>
+<p>Lean checked <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319125130">which loops count</a>, <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319683149">why sixteen is the maximum for this construction</a> and <a href="https://github.com/Autio/reversible-quintics/actions/runs/51336394634">why the four changes happen separately</a>.</p>
+<p>Two arguments in the paper still need a formal proof. Why must the mirror axes meet at right angles if there’s a limit cycle? And can we obtain all seven arrangements shown above?</p>
+<p class="small">Petri Mikael Autio directed this project. OpenAI Codex developed the argument and prepared the text and Lean files, using <a href="https://github.com/Autio/reversible-quintics/blob/main/THIRD_PARTY.md">parts of Gerko’s proof</a>.</p>
+<div class="links"><a href="https://github.com/Autio/reversible-quintics/blob/main/VERIFICATION.md">Verification guide</a><a href="https://github.com/Autio/reversible-quintics/blob/main/FiniteCases.lean">Lean arithmetic</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean">Count proof</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Rational example</a><a href="https://github.com/Autio/reversible-quintics/issues/new">Send a correction</a></div>
 </div></section>
 </main>
-<footer><span>AI Science Experiments · Draft 0.2</span><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
+<footer><span>AI Science Experiments · Draft 0.2</span><a href="https://github.com/Autio/reversible-quintics/blob/main/LICENSE">MIT + NO CLAUDE License</a><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
 <script>
 const buttons = [...document.querySelectorAll('button')];
 const explanations = [
@@ -141,7 +146,7 @@ const explanations = [
 'Two separate cycles surround different equilibria in each quadrant.',
 'Three nested cycles surround one equilibrium in each quadrant.',
 'A nested pair and a separate cycle give twelve in all.',
-'Three nested cycles and one separate cycle fill every quadrant. This is the maximum.'
+'Three loops go around one point and the fourth goes around another. The picture repeats in each quadrant.'
 ];
 function draw(i) {
   const pattern=buttons[i].textContent;
@@ -186,12 +191,12 @@ function moveCut(){
   document.getElementById('cut-description').textContent=message;
   wall.setAttribute('aria-valuetext',message);
   document.getElementById('hint').textContent=edges.includes(x)
-    ? 'Exactly on a left edge. The loop touching the line is excluded.'
+    ? 'Exactly at contact. The loop touching the line has just dropped out of the count.'
     : ['No loop clears the line. There are no isolated cycles.',
        'Only the separate loop remains. Each quadrant gets one copy.',
        'The innermost and separate loops remain. Each quadrant gets two copies.',
-       'The outer loop is excluded. Each quadrant gets three copies.',
-       'All four loops qualify. Each quadrant gets four copies.'][n];
+       'The line has reached the outer loop. Three loops remain in each quadrant.',
+       'All four loops lie to the right of the line. That gives sixteen cycles.'][n];
 }
 wall.addEventListener('input',moveCut);
 moveCut();
