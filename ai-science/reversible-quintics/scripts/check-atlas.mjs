@@ -36,3 +36,37 @@ for(const [x,n] of [[0,4],[52,4],[53,3],[88,3],[89,2],[123,2],[124,1],[314,1],[3
   assert.equal(ids.hint.textContent.startsWith('Exactly'),[53,89,124,315].includes(x));
 }
 console.log("PASS  five totals and all four touching cases in the schematic cut");
+
+for (let n=0;n<=3;n++) {
+  ids.howmany.value=String(n);
+  ids.howmany.select();
+  assert.equal(ids.howvalue.textContent,String(n));
+  for (let i=0;i<2;i++) {
+    assert.equal(ids['pairTotal'+i].textContent,(4*(n+i))+' cycles');
+    for(let j=0;j<3;j++)
+      assert.equal(ids['pairRing'+i+j].attrs.visibility,j<n?'visible':'hidden');
+    assert.equal(ids['pairDot'+i].attrs.visibility,n?'visible':'hidden');
+  }
+}
+console.log("PASS  four paired selections and their eight counts");
+const trial={document};
+runInNewContext(source+'\nthis.rad=start;this.refined=startRadius(2048);this.defect=traceQuotient(start,4096)-start;',trial,{timeout:3000});
+assert.ok(Math.abs(trial.rad-trial.refined)<1e-10 && Math.abs(trial.defect)<1e-10);
+assert.ok(trial.rad>.21 && trial.rad<.22);
+for(let m=2;m<=10;m++){
+  ids.mirrors.value=m;
+  ids.mirrors.select();
+  assert.equal(ids.mirrorDegree.textContent,'Degree '+Math.max(m+3,2*m-1));
+  assert.equal(ids.sectorCurves.children.length,4*m);
+  for(let j=0;j<2*m;j++){
+    const path=ids.sectorCurves.children[2*j+1].attrs.d;
+    assert.ok(!/NaN|Infinity/.test(path));
+    const coords=path.slice(1,-1).split('L').map(p=>p.split(' ').map(Number));
+    assert.equal(coords.length,256);
+    for(const [x,y] of coords){
+      const theta=(Math.atan2(-y,x)+2*Math.PI)%(2*Math.PI);
+      assert.equal(Math.floor(theta*m/Math.PI),j);
+    }
+  }
+}
+console.log("PASS  orbit closure, refined step size and sector membership for 2–10 lines");

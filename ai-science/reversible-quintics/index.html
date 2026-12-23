@@ -49,6 +49,11 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 #cut .readout{font-size:.97rem;min-height:3em;margin:8px 0}
 #cut .key{display:inline-block;background:#00736d;border-radius:50%;width:11px;height:11px;margin-right:5px}
 #cut .inactive{background:#80929b}
+#six{scroll-margin-top:16px;border-top:1px solid #c8d8dd;padding:42px 0}
+#six svg{max-width:370px;margin:6px auto}
+#six input{width:100%;display:block;accent-color:#00736d;cursor:ew-resize;height:38px;margin:0}
+#six label{font-weight:600}#six input:focus-visible{outline:2px solid #bd4827;outline-offset:3px}
+#mirrorNote{font-size:.98rem;min-height:4.7em;margin:4px 0}
 </style>
 <link rel="canonical" href="https://autio.github.io/ai-science/reversible-quintics/">
 <script data-goatcounter="https://autio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -64,7 +69,7 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <p>Try <strong>3</strong> and then <strong>2+1</strong>. Both pictures have twelve paths. In the first picture three loops go around the same point in each quadrant. In the second, one loop sits off to the side.</p>
 <p>There’s a way to get from sixteen cycles to twelve by changing just one number. <a href="#cut">Here’s how it works.</a></p>
 <div class="links"><a class="pdf" href="paper.pdf">Read the paper <small style="color:white">· PDF</small></a><a href="https://github.com/Autio/reversible-quintics">Lean proof on GitHub</a></div>
-<p class="small">Lean checks all seven groupings for this construction. <a href="#paired">Compare the two ways to get twelve.</a> <a href="#review">Earlier work and open questions</a></p>
+<p class="small">Lean checks all seven groupings for this construction. <a href="#paired">Compare the two ways to get twelve.</a> <a href="#six">What changes when we add a third mirror?</a></p>
 </div>
 <figure aria-labelledby="visual">
 <div class="result" aria-live="polite"><span id="total">16 cycles</span><span id="sector">3 + 1 per quadrant</span></div>
@@ -161,20 +166,39 @@ footer{border-top:1px solid #c8d8dd;border-bottom:0;margin-bottom:32px}
 <div class="eq"><span>dx/dt = yP(x², y²)</span> <span>dy/dt = xQ(x², y²)</span></div>
 <p>Squaring both coordinates gives the same quadratic system in each quadrant up to a change of speed and possibly direction. <a href="https://hexagonmath.org/2612.01431v1">Alex Gerko proved</a> that a quadratic system has at most four limit cycles. Four quadrants therefore give at most sixteen. Our example reaches that bound.</p>
 </div></section>
+<section id="six" class="hero" aria-labelledby="sixHeading">
+<div>
+<div class="kicker">Three reversing lines</div>
+<h2 id="sixHeading">Why exactly six?</h2>
+<p>Try drawing three lines through the centre, sixty degrees apart. Each time you reflect the plane in a line, run the clock backwards. The equations stay the same.</p>
+<p>No quintic with those three symmetries can have a limit cycle. Go up one degree and something curious happens. If there’s a limit cycle, there are exactly six. Each of the six sectors gets one. A theorem about Liénard equations rules out a second one.</p>
+<p>Move the slider to four lines. Now you need degree seven, and the same argument gives eight cycles. Beyond four lines the degree formula still holds. The maximum number of cycles is a separate question.</p>
+<div class="links"><a class="pdf" href="mirrors.pdf">Read the four-page proof</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Dihedral.lean">Identities in Lean</a></div>
+<p class="small">Research draft. The general counting argument is on paper. Lean checks the change of variables, the time factor and the reflection identity for the construction.</p>
+</div>
+<figure>
+<div class="result" aria-live="polite"><span id="mirrorNumber">3 lines</span><span id="mirrorDegree">Degree 6</span></div>
+<svg viewBox="-200 -200 400 400" role="img" aria-labelledby="mirrorTitle"><title id="mirrorTitle">Three lines, six sectors</title><g id="sectorCurves" fill="none"></g></svg>
+<label for="mirrors">Number of reversing lines</label>
+<input id="mirrors" type="range" min="2" max="10" value="3" step="1">
+<p id="mirrorNote" aria-live="polite"></p>
+<figcaption>Numerical orbit for μ = −0.01 in the example on page 3. Colour shows the sign of the time factor. The proof uses a small parameter and does not rely on the plot.</figcaption>
+</figure>
+</section>
 <section class="story" id="review"><h2>Has anyone seen this calculation before?</h2><div>
 <p>Christopher and Lloyd used the four-copy construction in 1995. <a href="https://doi.org/10.1216/rmjm/1022009285">Section 8 of Kooij and Zegeling’s paper</a> is a good place to see how it works.</p>
-<p>We’re looking for earlier work that obtains all seven groupings from one quadratic example by varying a single parameter. If you remember one, a page number would help.</p>
+<p>Have you seen all seven groupings obtained by varying one parameter in the same quadratic example? Or a proof of the minimum degree for a given number of mirrors? A page number would help.</p>
 <div class="links"><a class="pdf" href="https://github.com/Autio/reversible-quintics/issues/1">Suggest a reference</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fautio.github.io%2Fai-science%2Freversible-quintics%2F%23cut" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a></div>
 </div></section>
 <section class="story"><h2>What did Lean check?</h2><div>
 <p>One number in <a href="paper.pdf#page=4">the example</a> is −10<sup>−336</sup>. If you want to check the arithmetic, use the <a href="checks/coefficients.json">exact fractions</a>. It’s easy to turn that number into zero by rounding.</p>
 <p>Lean checked <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319125130">which loops count</a>, <a href="https://github.com/Autio/reversible-quintics/actions/runs/51319683149">why sixteen is the maximum for this construction</a> and <a href="https://github.com/Autio/reversible-quintics/actions/runs/51336394634">why the four changes happen separately</a>.</p>
-<p>The <a href="https://github.com/Autio/reversible-quintics/actions/runs/51348545685">new check</a> groups the curves by the equilibrium they enclose. All seven groupings occur along the same path of offsets. Two steps are still on paper for the broader claim. We need to show that arbitrary mirror axes must meet at right angles when a limit cycle exists, and then derive the polynomial form from the symmetry.</p>
+<p>The <a href="https://github.com/Autio/reversible-quintics/actions/runs/51348545685">new check</a> groups the curves by the equilibrium they enclose. All seven groupings occur along the same path of offsets. Lean now also <a href="https://github.com/Autio/reversible-quintics/blob/main/AffineAxes.lean">derives the formula for two perpendicular mirrors anywhere in the plane</a>. The argument that forces a right angle for quintics remains on paper.</p>
 <p class="small">Petri Mikael Autio directed this project. OpenAI Codex developed the argument and prepared the text and Lean files, using <a href="https://github.com/Autio/reversible-quintics/blob/main/THIRD_PARTY.md">parts of Gerko’s proof</a>.</p>
 <div class="links"><a href="https://github.com/Autio/reversible-quintics/blob/main/VERIFICATION.md">Verification guide</a><a href="https://github.com/Autio/reversible-quintics/blob/main/FiniteCases.lean">Lean arithmetic</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Transfer.lean">Count proof</a><a href="https://github.com/Autio/reversible-quintics/blob/main/Witness.lean">Rational example</a><a href="https://github.com/Autio/reversible-quintics/issues/new">Send a correction</a></div>
 </div></section>
 </main>
-<footer><span>AI Science Experiments · Draft 0.3</span><a href="https://github.com/Autio/reversible-quintics/blob/main/LICENSE">MIT + NO CLAUDE License</a><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
+<footer><span>AI Science Experiments · Draft 0.4</span><a href="https://github.com/Autio/reversible-quintics/blob/main/LICENSE">MIT + NO CLAUDE License</a><a href="https://autio.github.io/ai-science/">All experiments</a></footer>
 <script>
 const buttons = [...document.querySelectorAll('button')];
 const explanations = [
@@ -253,6 +277,73 @@ function showPair(){
 }
 kept.addEventListener('input',showPair);
 showPair();
+// Polar angle parameterization of the small quotient cycle on page 3.
+// This numerical drawing is separate from the proof for small negative mu.
+function traceQuotient(r,steps,store){
+  const mu=-0.01;
+  function dr(a,r){
+    const c=Math.cos(a),s=Math.sin(a);
+    const f=r*c*(s-c)+mu*s;
+    return r*s*f/(1+c*f);
+  }
+  const h=2*Math.PI/steps;
+  for(let i=0;i<steps;i++){
+    const a=i*h;
+    if(store && i%4===0) store.push([1+r*Math.cos(a),-r*Math.sin(a)]);
+    const k=dr(a,r),l=dr(a+h/2,r+h*k/2),n=dr(a+h/2,r+h*l/2),p=dr(a+h,r+h*n);
+    r+=h*(k+2*l+2*n+p)/6;
+  }
+  return r;
+}
+function startRadius(steps){
+  let l=.08,h=.28;
+  if(traceQuotient(l,steps)>l || traceQuotient(h,steps)<h) throw Error('Return bracket lost');
+  for(let i=0;i<38;i++){
+    const r=(l+h)/2;
+    if(traceQuotient(r,steps)>r) h=r; else l=r;
+  }
+  return (l+h)/2;
+}
+const quotientOrbit=[];
+const start=startRadius(1024);
+traceQuotient(start,1024,quotientOrbit);
+const mirrors=document.getElementById('mirrors');
+function drawSectors(){
+  const m=Number(mirrors.value)||3;
+  const degree=Math.max(m+3,2*m-1);
+  const title=m+' lines, '+2*m+' sectors, first possible degree '+degree;
+  document.getElementById('mirrorNumber').textContent=m+' lines';
+  document.getElementById('mirrorDegree').textContent='Degree '+degree;
+  document.getElementById('mirrorTitle').textContent=title;
+  document.getElementById('mirrorNote').textContent= m===3 || m===4 ?
+    'One orbit in each of '+2*m+' sectors. At degree '+degree+' the proof rules out a second orbit in any sector.' :
+    'The construction gives at least '+2*m+' cycles at degree '+degree+'. '+(m===2?
+      'For two lines, a different field gives sixteen at this same degree.':
+      'The drawing shows one orbit per sector. Others may exist.');
+  const art=document.getElementById('sectorCurves');
+  art.replaceChildren();
+  for(let i=0;i<2*m;i++){
+    const th=i*Math.PI/m;
+    const ray=document.createElementNS('http://www.w3.org/2000/svg','path');
+    ray.setAttribute('d','M0 0 L'+(188*Math.cos(th))+' '+(-188*Math.sin(th)));
+    ray.setAttribute('stroke','#91aeb8');
+    ray.setAttribute('stroke-dasharray','4 4');
+    art.appendChild(ray);
+    const loop=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const points=quotientOrbit.map(([s,t])=>{
+      const a=Math.acos(t/s**(m/2));
+      const angle=th+(i%2 ? Math.PI-a : a)/m;
+      const r=148*Math.sqrt(s);
+      return (r*Math.cos(angle)).toFixed(3)+' '+(-r*Math.sin(angle)).toFixed(3);
+    });
+    loop.setAttribute('d','M'+points.join('L')+'Z');
+    loop.setAttribute('stroke',i%2?'#b74824':'#006e66');
+    loop.setAttribute('stroke-width',2.45);
+    art.appendChild(loop);
+  }
+}
+mirrors.addEventListener('input',drawSectors);
+drawSectors();
 </script>
 </body>
 </html>
